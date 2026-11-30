@@ -443,7 +443,7 @@ section { padding: 70px 0; }
 /* ФАСАД (основной фон) */
 body.facade {
   background-color: #f5f5f0;
-  background-image: 
+  background-image:
     repeating-linear-gradient(
       90deg,
       transparent,
@@ -457,7 +457,7 @@ body.facade {
 .window {
   background: white;
   border-radius: 8px;
-  box-shadow: 
+  box-shadow:
     0 4px 6px rgba(0, 0, 0, 0.1),
     0 1px 3px rgba(0, 0, 0, 0.08);
   border: 1px solid #cbd5e0;
@@ -554,11 +554,11 @@ body.facade {
   .header.roof::before {
     height: 4px;
   }
-  
+
   .window {
     border-radius: 6px;
   }
-  
+
   .safety,
   .services,
   .approach,
@@ -567,7 +567,7 @@ body.facade {
   .contact {
     padding: 40px 15px;
   }
-  
+
   .footer.basement::before {
     height: 4px;
   }
