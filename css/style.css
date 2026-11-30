@@ -398,6 +398,181 @@ section { padding: 70px 0; }
 .popup h3 { font-size: 24px; margin-bottom: 12px; color: #111827; }
 .popup p { font-size: 15px; color: #6b7280; margin-bottom: 20px; line-height: 1.5; }
 
+
+/* ============================================
+   КОНЦЕПЦИЯ "САЙТ-ДОМ"
+   ============================================ */
+
+/* КРЫША (шапка сайта) */
+.header.roof {
+  background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
+  position: relative;
+  border-bottom: 4px solid #1a202c;
+}
+
+.header.roof::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1a202c 0px,
+    #1a202c 20px,
+    #2d3748 20px,
+    #2d3748 40px
+  );
+}
+
+.header.roof .logo h1,
+.header.roof .nav a,
+.header.roof .phone-link {
+  color: white;
+}
+
+.header.roof .nav a:hover {
+  color: #63b3ed;
+}
+
+.header.roof .logo-subtitle {
+  color: #cbd5e0;
+}
+
+/* ФАСАД (основной фон) */
+body.facade {
+  background-color: #f5f5f0;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 119px,
+      #e2e8f0 119px,
+      #e2e8f0 120px
+    );
+}
+
+/* ОКНА (карточки секций) */
+.window {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #cbd5e0;
+  position: relative;
+  overflow: hidden;
+}
+
+.window::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Применяем стиль "окна" к секциям */
+.safety,
+.services,
+.approach,
+.prices,
+.faq,
+.contact {
+  background: transparent;
+  padding: 60px 20px;
+}
+
+.safety .container,
+.services .container,
+.approach .container,
+.prices .container,
+.faq .container,
+.contact .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Карточки внутри "окон" */
+.safety-grid,
+.services-grid,
+.approach-grid {
+  gap: 25px;
+}
+
+.safety-card,
+.service-card,
+.approach-card {
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.safety-card:hover,
+.service-card:hover,
+.approach-card:hover {
+  background: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* ПОДВАЛ (футер) */
+.footer.basement {
+  background: linear-gradient(180deg, #1a202c 0%, #2d3748 100%);
+  position: relative;
+  border-top: 6px solid #4a5568;
+}
+
+.footer.basement::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #4a5568 0px,
+    #4a5568 30px,
+    #2d3748 30px,
+    #2d3748 60px
+  );
+}
+
+.footer.basement .footer-info h3,
+.footer.basement .footer-links h4,
+.footer.basement .footer-contacts h4 {
+  color: white;
+}
+
+/* HERO-секция остаётся без изменений (она и так красивая) */
+
+/* Адаптивность для концепции дома */
+@media (max-width: 768px) {
+  .header.roof::before {
+    height: 4px;
+  }
+  
+  .window {
+    border-radius: 6px;
+  }
+  
+  .safety,
+  .services,
+  .approach,
+  .prices,
+  .faq,
+  .contact {
+    padding: 40px 15px;
+  }
+  
+  .footer.basement::before {
+    height: 4px;
+  }
+}
+
 /* Адаптивность */
 @media (max-width: 992px) {
   .nav { gap: 12px; }
@@ -423,3 +598,4 @@ section { padding: 70px 0; }
   .floating-buttons { bottom: 15px; right: 15px; }
   .float-btn { width: 48px; height: 48px; }
 }
+
