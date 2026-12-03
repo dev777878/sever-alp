@@ -1205,7 +1205,7 @@ section {
 
 /* Парадный карниз под крышей */
 .floor-divider.grand {
-  background-image: url('images/cornices/general-mouding-v1.png');
+  background-image: url('../images/cornices/general-mouding-v1.png');
   height: 52px; /* чуть выше для парадного */
   background-size: auto 52px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
@@ -1213,7 +1213,7 @@ section {
 
 /* Обычный карниз между секциями */
 .floor-divider.standard {
-  background-image: url('images/cornices/general-mouding-v1.png');
+  background-image: url('../images/cornices/general-mouding-v1.png');
   filter: brightness(0.97) contrast(1.05);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
