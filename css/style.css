@@ -80,7 +80,7 @@ body {
 @media (min-width: 769px) {
   .header .container {
     max-width: 100%;
-    padding: 0 30px;
+    padding: 0 45px;
   }
   
   .header-content {
