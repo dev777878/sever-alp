@@ -38,36 +38,53 @@ body {
 }
 
 /* ============================================
-   ШАПКА
+   ШАПКА — СТАЛЬНОЙ ПРОФНАСТИЛ
    ============================================ */
 .header {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  background-color: #334155;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='100' viewBox='0 0 40 100'%3E%3Cdefs%3E%3ClinearGradient id='pg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231e293b'/%3E%3Cstop offset='50%25' stop-color='%23475569'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0 L8 0 L12 100 L4 100 Z' fill='url(%23pg)'/%3E%3Cpath d='M12 0 L16 0 L20 100 L16 100 Z' fill='%230f172a' opacity='0.4'/%3E%3Cpath d='M6 0 L10 0 L14 100 L10 100 Z' fill='%2394a3b8' opacity='0.3'/%3E%3C/svg%3E");
+  background-size: 40px 100%;
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
+  border-bottom: 3px solid #0f172a;
+}
+
+/* Конёк крыши сверху */
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  z-index: 1;
 }
 
 .header-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 0;
+  padding: 25px 0;
+  position: relative;
+  z-index: 2;
 }
 
 .logo h1 {
   font-size: 24px;
-  color: #667eea;
+  color: #f1f5f9;
   margin-bottom: 5px;
   font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .logo-subtitle {
   font-size: 12px;
-  color: #666;
+  color: #cbd5e0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .nav {
@@ -77,15 +94,16 @@ body {
 
 .nav a {
   text-decoration: none;
-  color: #333;
+  color: #f1f5f9;
   font-weight: 500;
   transition: color 0.3s;
   font-size: 15px;
   position: relative;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .nav a:hover {
-  color: #667eea;
+  color: #93c5fd;
 }
 
 .nav a::after {
@@ -95,7 +113,7 @@ body {
   left: 0;
   width: 0;
   height: 2px;
-  background: #667eea;
+  background: #93c5fd;
   transition: width 0.3s;
 }
 
@@ -109,8 +127,14 @@ body {
 }
 
 .phone-link {
-  color: #667eea;
+  color: #f1f5f9;
   text-decoration: none;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: color 0.3s;
+}
+
+.phone-link:hover {
+  color: #93c5fd;
 }
 
 /* ============================================
