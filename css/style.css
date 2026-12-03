@@ -1256,11 +1256,19 @@ section {
   .header::before {
     display: none;
   }
-  
   .header-content {
     flex-direction: column;
-    gap: 6px;
-    padding: 0;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .logo {
+    margin-right: 0;
+  }
+ 
+  .nav {
+    margin-left: 0;
+    margin-right: 0;
   }
   
   /* === ЛОГОТИП БЕЗ БЕЛОГО ОКНА === */
