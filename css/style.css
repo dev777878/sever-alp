@@ -1173,6 +1173,25 @@ section {
 }
 
 /* ============================================
+   МЕЖЭТАЖНЫЙ ПОЯС — КАРНИЗ
+   ============================================ */
+.floor-divider {
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(180deg,
+    #f8f4ea 0px, #f8f4ea 6px,
+    #e8e0cc 6px, #e8e0cc 10px,
+    #f8f4ea 10px, #f8f4ea 18px,
+    #d4cbb5 18px, #d4cbb5 22px,
+    #f8f4ea 22px, #f8f4ea 30px,
+    #c9bfa5 30px, #c9bfa5 36px,
+    #f8f4ea 36px, #f8f4ea 40px,
+    rgba(0,0,0,0.18) 40px, rgba(0,0,0,0.18) 44px
+  );
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ============================================
    АДАПТИВНОСТЬ — ПЛАНШЕТЫ
    ============================================ */
 @media (max-width: 992px) {
