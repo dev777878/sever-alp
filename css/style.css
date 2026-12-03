@@ -1140,24 +1140,108 @@ section {
   line-height: 1.6;
 }
 /* ============================================
-   ЛОГОТИП
+   ЛОГОТИП — МАНСАРДНОЕ ОКНО
    ============================================ */
 .logo {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  padding: 12px 22px 12px 16px;
+  border-radius: 10px;
+  position: relative;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.logo:hover {
+  transform: translateY(-2px);
+}
+
+/* Левая колонна мансарды */
+.logo::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  bottom: 0;
+  width: 8px;
+  background: linear-gradient(90deg, #cbd5e0 0%, #f1f5f9 50%, #94a3b8 100%);
+  border-radius: 2px 2px 0 0;
+  box-shadow:
+    inset -1px 0 2px rgba(0, 0, 0, 0.15),
+    1px 0 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Правая колонна мансарды */
+.logo::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 14px;
+  bottom: 0;
+  width: 8px;
+  background: linear-gradient(90deg, #94a3b8 0%, #f1f5f9 50%, #cbd5e0 100%);
+  border-radius: 2px 2px 0 0;
+  box-shadow:
+    inset 1px 0 2px rgba(0, 0, 0, 0.15),
+    -1px 0 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Фронтон со шпилем сверху */
+.logo-top {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 75px solid transparent;
+  border-right: 75px solid transparent;
+  border-bottom: 20px solid #f1f5f9;
+  filter: drop-shadow(0 -3px 4px rgba(0, 0, 0, 0.4));
+  z-index: 3;
+}
+
+/* Золотой шпиль на фронтоне */
+.logo-top::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 14px;
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(251, 191, 36, 0.7);
 }
 
 .logo-icon {
-  height: 50px;
+  height: 46px;
   width: auto;
+  margin-left: 10px;
 }
 
 .logo h1 {
-  font-size: 24px;
-  color: #1e3a5f;
-  margin-bottom: 5px;
+  font-size: 20px;
+  color: #1e293b;
   font-weight: 700;
+  text-shadow: none;
+  margin-bottom: 2px;
+  margin-right: 10px;
+}
+
+.logo-subtitle {
+  font-size: 9px;
+  color: #64748b;
+  text-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-right: 10px;
 }
 
 .footer-logo {
