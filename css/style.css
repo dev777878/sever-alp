@@ -51,7 +51,6 @@ body {
   border-bottom: 3px solid #0f172a;
 }
 
-/* Конёк крыши сверху */
 .header::before {
   content: '';
   position: absolute;
@@ -66,36 +65,67 @@ body {
 
 .header-content {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  padding: 25px 40px;
+  padding: 20px 40px;
   position: relative;
   z-index: 2;
 }
 
-.logo {
-  margin-right: 60px;
+/* Скрываем телефон в шапке */
+.header-phone {
+  display: none;
 }
 
-.nav {
-  margin-left: auto;
-  margin-right: 30px;
+/* ============================================
+   ЛОГОТИП — БЕЛОЕ ОКНО (ПК)
+   ============================================ */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.logo-icon {
+  height: 56px;
+  width: auto;
 }
 
 .logo h1 {
-  font-size: 24px;
-  color: #f1f5f9;
-  margin-bottom: 5px;
+  font-size: 22px;
+  color: #1e3a5f;
+  margin-bottom: 3px;
   font-weight: 700;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
 }
 
 .logo-subtitle {
-  font-size: 12px;
-  color: #cbd5e0;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  font-size: 11px;
+  color: #64748b;
+  text-shadow: none;
+  letter-spacing: 0.3px;
 }
 
+/* ============================================
+   НАВИГАЦИЯ
+   ============================================ */
 .nav {
   display: flex;
   gap: 25px;
@@ -130,28 +160,8 @@ body {
   width: 100%;
 }
 
-.header-phone {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.phone-link {
-  color: #f1f5f9;
-  text-decoration: none;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-  transition: color 0.3s;
-}
-
-.phone-link:hover {
-  color: #93c5fd;
-}
-
-.header-phone {
-  display: none;
-}
-
 /* ============================================
-   HERO-СЕКЦИЯ: Mesh-градиент с анимацией
+   HERO-СЕКЦИЯ
    ============================================ */
 .hero {
   background: 
@@ -166,7 +176,6 @@ body {
   overflow: hidden;
 }
 
-/* Анимированные blobs на фоне */
 .hero::before,
 .hero::after {
   content: '';
@@ -386,24 +395,8 @@ section {
   margin: 0;
 }
 
-/* Адаптивность для блока "О компании" */
-@media (max-width: 768px) {
-  .about-cards {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  
-  .about-description {
-    font-size: 16px;
-  }
-  
-  .about-card {
-    padding: 30px 25px;
-  }
-}
-
 /* ============================================
-   БЕЗОПАСНОСТЬ: тонкий паттерн + улучшенные карточки
+   БЕЗОПАСНОСТЬ
    ============================================ */
 .safety {
   background-color: #f9fafb;
@@ -450,7 +443,7 @@ section {
 }
 
 /* ============================================
-   УСЛУГИ: белый фон с паттерном
+   УСЛУГИ
    ============================================ */
 .services {
   background-color: #ffffff;
@@ -525,7 +518,7 @@ section {
 }
 
 /* ============================================
-   ПОДХОД К РАБОТЕ: паттерн
+   ПОДХОД К РАБОТЕ
    ============================================ */
 .approach {
   background-color: #f9fafb;
@@ -642,7 +635,7 @@ section {
 }
 
 /* ============================================
-   КАЛЬКУЛЯТОР: тёмный mesh-градиент
+   КАЛЬКУЛЯТОР
    ============================================ */
 .calculator {
   background: 
@@ -998,6 +991,12 @@ section {
   color: #6b7280;
 }
 
+.footer-logo {
+  height: 60px;
+  width: auto;
+  margin-bottom: 15px;
+}
+
 /* ============================================
    ПЛАВАЮЩИЕ КНОПКИ
    ============================================ */
@@ -1154,80 +1153,7 @@ section {
 }
 
 /* ============================================
-   ЛОГОТИП — ПРОСТОЕ БЕЛОЕ ОКНО
-   ============================================ */
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  padding: 12px 22px;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.4),
-    0 1px 3px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.logo:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.5),
-    0 2px 6px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
-}
-
-.logo-icon {
-  height: 56px;
-  width: auto;
-}
-
-.logo h1 {
-  font-size: 22px;
-  color: #1e3a5f;
-  margin-bottom: 3px;
-  font-weight: 700;
-  text-shadow: none;
-}
-
-.logo-subtitle {
-  font-size: 11px;
-  color: #64748b;
-  text-shadow: none;
-  letter-spacing: 0.3px;
-}
-
-.footer-logo {
-  height: 60px;
-  width: auto;
-  margin-bottom: 15px;
-}
-/* Адаптивность для окна логотипа */
-@media (max-width: 768px) {
-  .logo {
-    padding: 10px 16px;
-    gap: 10px;
-    border-width: 2px;
-  }
-  .logo-icon {
-    height: 40px;
-  }
-  .logo h1 {
-    font-size: 18px;
-  }
-  .logo-subtitle {
-    font-size: 10px;
-  }
-}
-
-/* Адаптивность */
-@media (max-width: 992px) {
-  ...
-}
-/* ============================================
-   АДАПТИВНОСТЬ
+   АДАПТИВНОСТЬ — ПЛАНШЕТЫ
    ============================================ */
 @media (max-width: 992px) {
   .nav {
@@ -1239,10 +1165,23 @@ section {
   .calculator-wrapper {
     grid-template-columns: 1fr;
   }
+  .about-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-description {
+    font-size: 16px;
+  }
+  .about-card {
+    padding: 30px 25px;
+  }
 }
 
+/* ============================================
+   АДАПТИВНОСТЬ — МОБИЛЬНЫЕ
+   ============================================ */
 @media (max-width: 768px) {
-  /* === ШАПКА С ПРОФНАСТИЛОМ НА МОБИЛЬНЫХ === */
+  /* ШАПКА НА МОБИЛЬНЫХ */
   .header {
     background-color: #334155 !important;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='100' viewBox='0 0 40 100'%3E%3Cdefs%3E%3ClinearGradient id='pg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231e293b'/%3E%3Cstop offset='50%25' stop-color='%23475569'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0 L8 0 L12 100 L4 100 Z' fill='url(%23pg)'/%3E%3Cpath d='M12 0 L16 0 L20 100 L16 100 Z' fill='%230f172a' opacity='0.4'/%3E%3Cpath d='M6 0 L10 0 L14 100 L10 100 Z' fill='%2394a3b8' opacity='0.3'/%3E%3C/svg%3E") !important;
@@ -1252,26 +1191,18 @@ section {
     border-bottom: 2px solid #0f172a;
     min-height: 60px;
   }
-  
+
   .header::before {
     display: none;
   }
+
   .header-content {
     flex-direction: column;
-    gap: 15px;
-    padding: 15px 20px;
+    gap: 8px;
+    padding: 10px 15px;
   }
 
-  .logo {
-    margin-right: 0;
-  }
- 
-  .nav {
-    margin-left: 0;
-    margin-right: 0;
-  }
-  
-  /* === ЛОГОТИП БЕЗ БЕЛОГО ОКНА === */
+  /* ЛОГОТИП БЕЗ БЕЛОГО ОКНА НА МОБИЛЬНЫХ */
   .logo {
     background: transparent !important;
     padding: 0 !important;
@@ -1280,52 +1211,51 @@ section {
     box-shadow: none !important;
     gap: 8px;
   }
-  
+
   .logo:hover {
     transform: none;
   }
-  
+
   .logo-icon {
     height: 32px;
-    width: auto;
   }
-  
+
   .logo h1 {
     font-size: 16px;
     color: #f1f5f9;
     margin-bottom: 1px;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
-  
+
   .logo-subtitle {
     font-size: 8px;
     color: #94a3b8;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
   }
-  
-  /* === НАВИГАЦИЯ === */
+
+  /* НАВИГАЦИЯ */
   .nav {
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px;
   }
-  
+
   .nav a {
     font-size: 11px;
     padding: 2px 5px;
     color: #f1f5f9;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
-  
+
   .nav a:hover {
     color: #93c5fd;
   }
-  
+
   .header-phone {
     display: none;
   }
-  
-  /* === ОСТАЛЬНЫЕ МОБИЛЬНЫЕ ПРАВИЛА === */
+
+  /* ОСТАЛЬНЫЕ СЕКЦИИ */
   .hero {
     padding: 60px 0;
   }
