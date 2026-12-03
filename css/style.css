@@ -66,15 +66,20 @@ body {
 
 .header-content {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  padding: 25px 0;
+  padding: 25px 40px;
   position: relative;
   z-index: 2;
 }
 
 .logo {
-  margin-right: auto;
+  margin-right: 60px;
+}
+
+.nav {
+  margin-left: auto;
+  margin-right: 30px;
 }
 
 .logo h1 {
@@ -1175,7 +1180,7 @@ section {
 }
 
 .logo-icon {
-  height: 46px;
+  height: 56px;
   width: auto;
 }
 
