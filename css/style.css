@@ -1266,46 +1266,47 @@ section {
     padding: 10px 15px;
   }
   
-  /* ЛОГОТИП БЕЗ БЕЛОГО ОКНА НА МОБИЛЬНЫХ */
+  /* ЛОГОТИП НА МОБИЛЬНЫХ */
   .logo {
     background: transparent !important;
     padding: 0 !important;
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    gap: 8px;
+    gap: 10px;
   }
-  
+
   .logo:hover {
     transform: none;
   }
-  
+
   .logo-icon {
-    height: 32px;
+    height: 36px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
   }
-  
+
   .logo h1 {
     font-size: 16px;
     color: #f1f5f9;
     margin-bottom: 1px;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
   }
-  
+
   .logo-subtitle {
-    font-size: 8px;
-    color: #94a3b8;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    font-size: 9px;
+    color: #cbd5e0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
-  
+
   .header.scrolled .logo h1 {
     color: #3d2f14;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
   }
-  
+
   .header.scrolled .logo-subtitle {
     color: #6b5a3f;
-  }
-  
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
+  }      
   /* НАВИГАЦИЯ */
   .nav {
     flex-wrap: wrap;
