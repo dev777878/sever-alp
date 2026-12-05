@@ -161,3 +161,33 @@ document.querySelectorAll('.safety-card, .service-card, .process-card, .portfoli
   card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
   observer.observe(card);
 });
+
+
+// ============================================
+// ПЕРЕКЛЮЧЕНИЕ СОСТОЯНИЯ ШАПКИ ПРИ СКРОЛЛЕ
+// ============================================
+(function() {
+  const header = document.querySelector('.header');
+  if (!header) return;
+  
+  let ticking = false;
+  
+  function updateHeader() {
+    if (window.scrollY > 40) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    ticking = false;
+  }
+  
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
+  }, { passive: true });
+  
+  // Инициализация при загрузке
+  updateHeader();
+})();
