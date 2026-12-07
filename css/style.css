@@ -1238,7 +1238,8 @@ section {
    АДАПТИВНОСТЬ — МОБИЛЬНЫЕ
    ============================================ */
 @media (max-width: 768px) {
-  /* ШАПКА НА МОБИЛЬНЫХ */
+  
+  /* HERO НА МОБИЛЬНЫХ — вертикальная версия */
   .hero {
     background:
       linear-gradient(
@@ -1254,7 +1255,27 @@ section {
     padding: 90px 16px 110px;
     min-height: 520px;
   }
-   
+
+  .hero-title {
+    font-size: 26px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95);
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-features {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* ШАПКА НА МОБИЛЬНЫХ */
   .header {
     padding: 12px 15px !important;
     background: rgba(30, 58, 138, 0.25) !important;
@@ -1323,7 +1344,7 @@ section {
     color: #6b5a3f;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
   }
-  
+
   /* НАВИГАЦИЯ */
   .nav {
     flex-wrap: wrap;
@@ -1355,29 +1376,7 @@ section {
     display: none;
   }
   
-  /* HERO НА МОБИЛЬНЫХ */
-  .hero {
-    background-position: left center;
-    padding: 90px 16px 110px;
-    min-height: 520px;
-  }
-  .hero-title {
-    font-size: 26px;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95);
-  }
-  .hero-subtitle {
-    font-size: 16px;
-  }
-  
   /* ОСТАЛЬНЫЕ СЕКЦИИ */
-  .hero-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
-  .hero-features {
-    flex-direction: column;
-    gap: 15px;
-  }
   .contact-grid {
     grid-template-columns: 1fr;
   }
