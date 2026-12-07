@@ -141,3 +141,43 @@ document.querySelectorAll('.faq-question').forEach(button => {
     }
   });
 })();
+
+// ============================================
+// ВАЛИДАЦИЯ СОГЛАСИЯ НА ОБРАБОТКУ ПД
+// ============================================
+(function() {
+  const form = document.querySelector('.contact-form');
+  if (!form) return;
+
+  form.addEventListener('submit', function(e) {
+    const consent = form.querySelector('input[name="consent"]');
+    const consentBlock = form.querySelector('.consent-block');
+
+    if (!consent.checked) {
+      e.preventDefault();
+      consentBlock.classList.add('error');
+      
+      // Убираем подсветку через 2 секунды
+      setTimeout(() => {
+        consentBlock.classList.remove('error');
+      }, 2000);
+      
+      // Прокрутка к чекбоксу
+      consentBlock.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+      });
+      
+      return false;
+    }
+  });
+
+  // Убираем ошибку при клике на чекбокс
+  const consentCheckbox = document.querySelector('input[name="consent"]');
+  if (consentCheckbox) {
+    consentCheckbox.addEventListener('change', function() {
+      const block = this.closest('.consent-block');
+      if (block) block.classList.remove('error');
+    });
+  }
+})();
