@@ -589,6 +589,16 @@
             <label for="message">Краткое описание задачи</label>
             <textarea id="message" name="message" rows="3" placeholder="Опишите проблему или задачу..."></textarea>
           </div>
+          <!-- Согласие на обработку ПД -->
+          <div class="consent-block">
+            <label class="consent-label">
+              <input type="checkbox" name="consent" required class="consent-checkbox">
+              <span class="consent-text">
+                Нажимая кнопку, вы соглашаетесь с 
+                <a href="#" class="consent-link" data-popup="privacy">политикой обработки персональных данных</a>
+              </span>
+            </label>
+          </div>
           <button type="submit" class="btn btn-accent btn-full">Отправить заявку</button>
           <div class="form-note">
             Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
