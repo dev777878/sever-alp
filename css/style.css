@@ -210,6 +210,21 @@ body {
 }
 
 /* ============================================
+   БЕЙДЖ "ВЫЕЗД В ДЕНЬ ОБРАЩЕНИЯ"
+   ============================================ */
+.hero-badge {
+  display: inline-block;
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 15px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+/* ============================================
    HERO-СЕКЦИЯ — НАЧИНАЕТСЯ С САМОГО ВЕРХА
    ============================================ */
 .hero {
@@ -226,12 +241,18 @@ body {
   background-repeat: no-repeat;
   background-color: #0f172a;
   color: white;
-  padding: 150px 20px 150px;
+  padding: 100px 20px 100px;
   text-align: center;
   position: relative;
   overflow: hidden;
   min-height: 100vh;
   margin-top: 0;
+  
+  /* ЦЕНТРИРОВАНИЕ КОНТЕНТА ПО ВЕРТИКАЛИ */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .hero::before,
@@ -1241,9 +1262,13 @@ section {
     background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
-    padding: 120px 16px 110px;
+    padding: 160px 16px 110px; /* Увеличен padding-top чтобы шапка не залезала */
     min-height: 100vh;
     margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
   .hero-title {
