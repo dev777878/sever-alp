@@ -960,6 +960,75 @@ section {
   box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.2);
 }
 
+/* ============================================
+   СОГЛАСИЕ НА ОБРАБОТКУ ПД
+   ============================================ */
+.consent-block {
+  margin: 20px 0 25px;
+  padding: 16px 20px;
+  background: rgba(212, 184, 120, 0.15);
+  border: 1px solid #d4c5a0;
+  border-radius: 8px;
+}
+
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #6b5a3f;
+  line-height: 1.5;
+}
+
+.consent-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #8b7355;
+  cursor: pointer;
+}
+
+.consent-text {
+  flex: 1;
+}
+
+.consent-link {
+  color: #8b7355;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  transition: color 0.3s;
+}
+
+.consent-link:hover {
+  color: #3d2f14;
+  text-decoration-style: solid;
+}
+
+/* Если чекбокс не отмечен — подсветка ошибки */
+.consent-block.error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #ef4444;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+  .consent-block {
+    padding: 12px 14px;
+  }
+  .consent-label {
+    font-size: 12px;
+  }
+}
+
 .form-note {
   text-align: center;
   font-size: 12px;
