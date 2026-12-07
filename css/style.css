@@ -1239,6 +1239,22 @@ section {
    ============================================ */
 @media (max-width: 768px) {
   /* ШАПКА НА МОБИЛЬНЫХ */
+  .hero {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.85) 0%,
+        rgba(15, 23, 42, 0.6) 40%,
+        rgba(15, 23, 42, 0.75) 100%
+      ),
+      url('../images/hero/Night_spb_mobile-version.webp');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    padding: 90px 16px 110px;
+    min-height: 520px;
+  }
+   
   .header {
     padding: 12px 15px !important;
     background: rgba(30, 58, 138, 0.25) !important;
