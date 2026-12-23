@@ -77,7 +77,6 @@
     const detailImage = document.getElementById('cityDetailImage');
     const detailImageLink = document.getElementById('cityServiceImageLink');
     const serviceLink = document.getElementById('cityServiceLink');
-    const quoteLink = document.getElementById('cityQuoteLink');
     const seasonButtons = Array.from(document.querySelectorAll('.season-button'));
 
     const seasons = {
@@ -206,15 +205,13 @@
         const route = new URL(`${item.slug}/index.html`, window.location.href).href;
         if (serviceLink) {
           serviceLink.href = route;
-          serviceLink.setAttribute('aria-label', `Этапы и условия: ${item.title}`);
+          serviceLink.setAttribute('aria-label', `Этапы и виды работ: ${item.title}`);
         }
-        if (titleOut) titleOut.href = route;
         if (detailImageLink) {
           detailImageLink.href = route;
           detailImageLink.setAttribute('aria-label', `Открыть страницу: ${item.title}`);
         }
       }
-      if (quoteLink && item.slug) quoteLink.href = `index.html?service=${encodeURIComponent(item.slug)}#contact`;
     }
 
     seasonButtons.forEach((button) => {

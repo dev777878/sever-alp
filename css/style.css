@@ -765,7 +765,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .city-detail {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 168px;
+  grid-template-columns: 180px minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px;
   margin-top: 22px;
@@ -783,7 +783,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .city-detail-image.is-changing { opacity: .35; }
 .city-detail-copy { min-width: 0; }
-.city-detail-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 168px; }
+.city-detail-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .city-detail-actions .btn { white-space: nowrap; padding-left: 18px; padding-right: 18px; }
 .city-service-title { color: inherit; text-decoration: none; text-underline-offset: 4px; }
 .city-service-title:hover { text-decoration: underline; text-decoration-color: var(--flare); }
@@ -822,7 +822,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .city-detail h3 { font-size: 19px; }
   .city-detail-actions { grid-column: 1 / -1; width: 100%; }
   .city-detail-actions .btn { width: 100%; }
-  .city-detail-actions .city-quote-link { align-self: center; }
 }
 
 /* ============================================================
