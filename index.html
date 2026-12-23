@@ -10,684 +10,693 @@
 <meta property="og:description" content="Очистка кровель, герметизация швов, ремонт фасадов. Работаем по договору, страховка 2 млн ₽.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sever-alp.ru">
-<meta property="og:image" content="images/og-image.jpg">
-<link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta property="og:image" content="https://sever-alp.ru/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Север-Альп">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="images/logo/icon_1.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero/hero-cleaner.webp">
 <link rel="stylesheet" href="css/style.css">
+<script>
+  // Скрываем копирайт только для последовательности hero; без JS контент сразу виден.
+  document.documentElement.classList.add('js');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('hero-pending');
+    // Страховка: если основной сценарий не запустится, сразу показать hero без анимации.
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('hero-pending');
+    }, 2800);
+  }
+</script>
 </head>
 <body>
 
+<a class="skip-link" href="#about">Перейти к содержанию</a>
 
 <!-- Шапка -->
-<header class="header">
-  <div class="container">
-    <div class="header-content">
-      <div class="logo">
-        <div class="logo-top"></div>
-        <img src="images/logo/icon_1.svg" alt="Север-Альп логотип" class="logo-icon">
-        <div>
-          <h1>Север-Альп</h1>
-          <div class="logo-subtitle">Промышленный альпинизм в СПб</div>
-        </div>
-     </div>
-      <nav class="nav">
-        <a href="#about">О компании</a>
-        <a href="#portfolio">Портфолио</a>
-        <a href="#services">Услуги</a>
-        <a href="#prices">Цены</a>
-        <a href="#calculator">Калькулятор</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Контакты</a>
-      </nav>
-      <div class="header-phone">
-        <a href="tel:+79522217878" class="phone-link">+7 (952) 221-78-78</a>
-      </div>
+<header class="header" id="header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <img src="images/logo/icon_1.svg" alt="" class="brand-mark">
+      <span class="brand-text">
+        <span class="brand-name">Север-Альп</span>
+        <span class="brand-tag">Промышленный альпинизм · СПб</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#about">О компании</a>
+      <a href="#safety">Документы</a>
+      <a href="#city">Двор</a>
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Контакты</a>
+      <span class="nav-aside">
+        <a href="tel:+79522217878" class="nav-phone">+7 952 221-78-78</a>
+        <a href="#contact" class="btn btn-primary">Вызвать инженера</a>
+      </span>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+79522217878">+7 952 221-78-78</a>
+      <a class="btn btn-primary header-cta" href="#contact">Вызвать инженера</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>
 
-
+<main id="top">
 
   <!-- Hero -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge">⚡ Выезд в день обращения по всему СПб</div>
-      <h1 class="hero-title">Север-Альп — промышленный альпинизм для УК и ТСЖ Санкт-Петербурга</h1>
-      <p class="hero-subtitle">
-        Очистка кровель, ремонт фасадов, герметизация швов. Работаем по договору, с полным пакетом документов и страховкой ответственности на 2 млн ₽.
-      </p>
-      <div class="hero-buttons">
-        <a href="#contact" class="btn btn-primary">Вызвать инженера на смету</a>
-        <a href="#calculator" class="btn btn-secondary">Рассчитать стоимость</a>
+  <section class="hero" id="hero">
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-status"><span class="dot" aria-hidden="true"></span>Выезд в день обращения по всему СПб</p>
+        <h1>Промышленный альпинизм для УК и ТСЖ Санкт-Петербурга</h1>
+        <p class="hero-lead">Очистка кровель, ремонт фасадов, герметизация швов. Работаем по договору, с полным пакетом документов и страховкой ответственности на 2 млн ₽.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary btn-lg">Вызвать инженера на смету</a>
+          <a href="#calculator" class="btn btn-outline btn-lg">Рассчитать стоимость</a>
+        </div>
       </div>
-      <div class="hero-features">
-        <div class="feature"><span class="feature-icon">✓</span> Работаем по договору</div>
-        <div class="feature"><span class="feature-icon">✓</span> Страховка на 2 млн ₽</div>
-        <div class="feature"><span class="feature-icon">✓</span> Все допуски и удостоверения</div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="floor-divider standard"></div>
 
+      <ul class="hero-facts">
+        <li>Работаем по договору с фиксированной ценой</li>
+        <li>Страховка ответственности 2 млн ₽ на объект</li>
+        <li>Все допуски и удостоверения у каждого альпиниста</li>
+      </ul>
+    </div>
+  </section>
 
   <!-- О компании -->
-<section class="about" id="about">
-  <div class="container">
-    <h2 class="section-title">О компании Север-Альп</h2>
-    <p class="section-subtitle">Надёжный подрядчик для УК и ТСЖ Санкт-Петербурга</p>
-    
-    <div class="about-content">
-      <div class="about-text">
-        <p class="about-description">
-          «Север-Альп» — это бригада промышленных альпинистов с собственным снаряжением и опытом работы в суровых условиях петербургского климата. Мы специализируемся на обслуживании жилого фонда и коммерческой недвижимости. Берем на себя сложные задачи, где нужна высота, аккуратность и строгое соблюдение техники безопасности.
-        </p>
+  <section class="section" id="about">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">О компании Север-Альп</h2>
       </div>
-      
-      <div class="about-cards">
-        <div class="about-card">
-          <div class="about-card-icon">🎯</div>
-          <h3 class="about-card-title">Работаем напрямую</h3>
-          <p class="about-card-text">Без посредников и диспетчерских служб</p>
-        </div>
-        
-        <div class="about-card">
-          <div class="about-card-icon">👷</div>
-          <h3 class="about-card-title">Личный контроль</h3>
-          <p class="about-card-text">Руководитель на каждом объекте</p>
-        </div>
-        
-        <div class="about-card">
-          <div class="about-card-icon">🛡️</div>
-          <h3 class="about-card-title">Расширенная гарантия</h3>
-          <p class="about-card-text">До 36 месяцев на все работы</p>
-        </div>
+      <div class="section-body">
+        <p class="section-lead">Надёжный подрядчик для УК и ТСЖ Санкт-Петербурга</p>
+        <p class="about-text">«Север-Альп» — это бригада промышленных альпинистов с собственным снаряжением и опытом работы в суровых условиях петербургского климата. Мы специализируемся на обслуживании жилого фонда и коммерческой недвижимости. Берем на себя сложные задачи, где нужна высота, аккуратность и строгое соблюдение техники безопасности.</p>
+
+        <ul class="facts">
+          <li>
+            <span class="fact-title">Работаем напрямую</span>
+            <span class="fact-text">Без посредников и диспетчерских служб</span>
+          </li>
+          <li>
+            <span class="fact-title">Личный контроль</span>
+            <span class="fact-text">Руководитель на каждом объекте</span>
+          </li>
+          <li>
+            <span class="fact-title">Расширенная гарантия</span>
+            <span class="fact-text">До 36 месяцев на все работы</span>
+          </li>
+        </ul>
       </div>
     </div>
-  </div>
-</section>
-<div class="floor-divider"></div>  
+  </section>
 
-<!-- Спецпредложение -->
-<section class="special-offer">
-  <div class="container">
-    <div class="offer-content">
-      <h2>🎁 Спецпредложение для новых клиентов</h2>
-      <p>Чтобы вы могли оценить качество работы Север-Альп без рисков, предлагаем специальные условия на первый заказ</p>
-      <div class="offer-list">
-        <div class="offer-item">✓ Скидка 30% на первый объект</div>
-        <div class="offer-item">✓ Бесплатный выезд инженера</div>
-        <div class="offer-item">✓ Расширенная гарантия 24 месяца</div>
+  <!-- Спецпредложение -->
+  <section class="offer">
+    <div class="container offer-inner">
+      <div class="offer-copy">
+        <h2 class="offer-title">Спецпредложение для новых клиентов</h2>
+        <p class="offer-text">Чтобы вы могли оценить качество работы Север-Альп без рисков, предлагаем специальные условия на первый заказ.</p>
       </div>
+      <ul class="offer-list">
+        <li>Скидка 30% на первый объект</li>
+        <li>Бесплатный выезд инженера</li>
+        <li>Расширенная гарантия 24 месяца</li>
+      </ul>
       <a href="#contact" class="btn btn-primary">Получить спецпредложение</a>
     </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
+  </section>
 
-  <!-- Безопасность -->
-<section class="safety" id="safety">
-  <div class="container">
-    <h2 class="section-title">Безопасность и документы</h2>
-    <p class="section-subtitle">Для УК и ТСЖ главное — отсутствие рисков и проблем с документами</p>
-    <div class="safety-grid">
-      <div class="safety-card">
-        <div class="safety-icon">📄</div>
-        <h3>Работа по договору</h3>
-        <p>ИП с полным пакетом закрывающих документов: акты, счета-фактуры, всё для бухгалтерии.</p>
+  <!-- Безопасность и документы -->
+  <section class="section" id="safety">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Безопасность и документы</h2>
       </div>
-      <div class="safety-card">
-        <div class="safety-icon">🛡️</div>
-        <h3>Страховка ответственности</h3>
-        <p>Страхование ответственности на 2 млн рублей на каждый объект. Копия полиса по запросу.</p>
-      </div>
-      <div class="safety-card">
-        <div class="safety-icon">🎓</div>
-        <h3>Допуски и удостоверения</h3>
-        <p>Все альпинисты имеют действующие удостоверения о допуске к работам на высоте.</p>
-      </div>
-      <div class="safety-card">
-        <div class="safety-icon">🏥</div>
-        <h3>Медицинские осмотры</h3>
-        <p>Все сотрудники проходят предрейсовые медосмотры и имеют действующие медицинские книжки.</p>
-      </div>
-      <div class="safety-card">
-        <div class="safety-icon">📋</div>
-        <h3>Фотоотчёт работ</h3>
-        <p>После завершения работ предоставляем подробный фотоотчёт: до, в процессе и после.</p>
-      </div>
-      <div class="safety-card">
-        <div class="safety-icon">⚡</div>
-        <h3>Оперативность</h3>
-        <p>Аварийный выезд в день обращения. Плановые работы — в течение 1–3 дней.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
-  
-<!-- Портфолио -->
-<section class="portfolio" id="portfolio">
-  <div class="container">
-    <h2 class="section-title">Портфолио работ</h2>
-    <p class="section-subtitle">Примеры выполненных объектов в Санкт-Петербурге</p>
-    <div class="portfolio-grid">
-      <div class="portfolio-card">
-        <div class="portfolio-image">
-          <span class="portfolio-badge">Зима 2025</span>
-          <!-- Замени на: <img src="images/portfolio/roof-1.jpg" alt="Очистка кровли"> -->
-          🏢
-        </div>
-        <div class="portfolio-info">
-          <h4>Очистка кровли, Приморский район</h4>
-          <p>Удаление снега и наледи, 1200 м². Аварийный выезд за 4 часа.</p>
-          <div class="portfolio-meta">
-            <span>📍 Приморский р-н</span>
-            <span>⏱ 2 дня</span>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-card">
-        <div class="portfolio-image">
-          <span class="portfolio-badge">Осень 2025</span>
-          🏗️
-        </div>
-        <div class="portfolio-info">
-          <h4>Герметизация швов, Центральный район</h4>
-          <p>Первичная герметизация межпанельных швов, 340 пог.м.</p>
-          <div class="portfolio-meta">
-            <span>📍 Центральный р-н</span>
-            <span>⏱ 5 дней</span>
-          </div>
-        </div>
-      </div>
-      <div class="portfolio-card">
-        <div class="portfolio-image">
-          <span class="portfolio-badge">Лето 2025</span>
-          🏘️
-        </div>
-        <div class="portfolio-info">
-          <h4>Ремонт мягкой кровли, Невский район</h4>
-          <p>Восстановление покрытия, 450 м². Гарантия 24 месяца.</p>
-          <div class="portfolio-meta">
-            <span>📍 Невский р-н</span>
-            <span>⏱ 4 дня</span>
-          </div>
+      <div class="section-body">
+        <p class="section-lead">Для УК и ТСЖ главное — отсутствие рисков и проблем с документами</p>
+        <div class="doc-grid">
+          <article class="doc-item">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+            <h3>Работа по договору</h3>
+            <p>ИП с полным пакетом закрывающих документов: акты, счета-фактуры, всё для бухгалтерии.</p>
+          </article>
+          <article class="doc-item">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-3 7.8-7 9.5-4-1.7-7-5.3-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+            <h3>Страховка ответственности</h3>
+            <p>Страхование ответственности на 2 млн рублей на каждый объект. Копия полиса по запросу.</p>
+          </article>
+          <article class="doc-item">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg>
+            <h3>Допуски и удостоверения</h3>
+            <p>Все альпинисты имеют действующие удостоверения о допуске к работам на высоте.</p>
+          </article>
+          <article class="doc-item">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+            <h3>Медицинские осмотры</h3>
+            <p>Все сотрудники проходят предрейсовые медосмотры и имеют действующие медицинские книжки.</p>
+          </article>
+          <article class="doc-item">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+            <h3>Фотоотчёт работ</h3>
+            <p>После завершения работ предоставляем подробный фотоотчёт: до, в процессе и после.</p>
+          </article>
+          <article class="doc-item">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            <h3>Оперативность</h3>
+            <p>Аварийный выезд в день обращения. Плановые работы — в течение 1–3 дней.</p>
+          </article>
         </div>
       </div>
     </div>
-    <div class="portfolio-note">
-      💡 По запросу предоставляем подробные фотоотчёты с объектов и рекомендации от клиентов.
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
-  
-<!-- Услуги -->
-<section class="services" id="services">
-  <div class="container">
-    <h2 class="section-title">Услуги Север-Альп</h2>
-    <p class="section-subtitle">Полный спектр работ на высоте для УК и ТСЖ</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <span class="service-badge">ЗИМНИЙ СЕЗОН</span>
-        <div class="service-icon">❄️</div>
-        <h3>Очистка кровель от снега и наледи</h3>
-        <p>Удаление снежных масс, сосулек, наледи с крыш любой сложности.</p>
-        <ul class="service-list">
-          <li>Очистка плоских и скатных кровель</li>
-          <li>Удаление сосулек и наледи</li>
-          <li>Аварийное вскрытие кровли</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🔧</div>
-        <h3>Герметизация межпанельных швов</h3>
-        <p>Профессиональная герметизация стыков и швов фасадов.</p>
-        <ul class="service-list">
-          <li>Первичная герметизация</li>
-          <li>Ремонт существующей герметизации</li>
-          <li>Утепление швов</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🏗️</div>
-        <h3>Ремонт фасадов и кровли</h3>
-        <p>Ремонтные работы на высоте: штукатурка, покраска, ремонт кровли.</p>
-        <ul class="service-list">
-          <li>Ремонт мягкой кровли</li>
-          <li>Антикоррозийная обработка</li>
-          <li>Покраска фасадов</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📡</div>
-        <h3>Монтажные работы</h3>
-        <p>Монтаж и демонтаж вывесок, антенн, грозозащиты, сеток от птиц.</p>
-        <ul class="service-list">
-          <li>Монтаж вывесок и баннеров</li>
-          <li>Установка антенн и грозозащиты</li>
-          <li>Монтаж сеток от птиц</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
-  
-<!-- Как работаем -->
-<section class="process">
-  <div class="container">
-    <h2 class="section-title">Как работает Север-Альп</h2>
-    <p class="section-subtitle">Прозрачный процесс от заявки до закрывающих документов</p>
-    <div class="process-grid">
-      <div class="process-card">
-        <div class="process-number">01</div>
-        <h3>Заявка и выезд</h3>
-        <p>Бесплатный выезд на объект в течение 24 часов.</p>
-      </div>
-      <div class="process-card">
-        <div class="process-number">02</div>
-        <h3>Смета и договор</h3>
-        <p>Прозрачная смета без скрытых платежей. Договор с фиксированной ценой.</p>
-      </div>
-      <div class="process-card">
-        <div class="process-number">03</div>
-        <h3>Выполнение работ</h3>
-        <p>Работы строго по технологии. Регулярные фотоотчёты.</p>
-      </div>
-      <div class="process-card">
-        <div class="process-number">04</div>
-        <h3>Документы и гарантия</h3>
-        <p>Полный пакет документов и гарантия 12–36 месяцев.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
-  
-<!-- Цены -->
-<section class="prices" id="prices">
-  <div class="container">
-    <h2 class="section-title">Ориентировочные цены</h2>
-    <p class="section-subtitle">Точная стоимость определяется после осмотра</p>
-    <div class="price-table-wrapper">
-      <table class="price-table">
-        <thead>
-          <tr>
-            <th>Вид работ</th>
-            <th>Единица</th>
-            <th>Цена от</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Очистка кровли от снега</td><td>1 кв.м</td><td>от 150 ₽</td></tr>
-          <tr><td>Удаление сосулек и наледи</td><td>1 пог.м</td><td>от 300 ₽</td></tr>
-          <tr><td>Герметизация межпанельных швов</td><td>1 пог.м</td><td>от 450 ₽</td></tr>
-          <tr><td>Ремонт мягкой кровли</td><td>1 кв.м</td><td>от 600 ₽</td></tr>
-          <tr><td>Покраска фасада</td><td>1 кв.м</td><td>от 350 ₽</td></tr>
-          <tr><td>Монтаж вывесок</td><td>1 шт</td><td>от 3 000 ₽</td></tr>
-          <tr><td>Монтаж сеток от птиц</td><td>1 пог.м</td><td>от 400 ₽</td></tr>
-          <tr><td>Установка грозозащиты</td><td>1 комплект</td><td>от 8 000 ₽</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="price-note">
-      <p>💼 Работаем с бюджетными и коммерческими объектами. Полный пакет документов.</p>
-      <a href="#contact" class="btn btn-accent" style="margin-top:10px;">Заказать расчёт сметы</a>
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
+  </section>
 
-<!-- Калькулятор -->
-<section class="calculator" id="calculator">
-  <div class="container">
-    <h2 class="section-title">Быстрый расчёт стоимости</h2>
-    <p class="section-subtitle">Узнайте ориентировочную стоимость за 30 секунд</p>
-    <div class="calculator-wrapper">
-      <div class="calc-form">
-        <div class="calc-group">
-          <label for="calcService">Тип работ</label>
-          <select id="calcService" class="calc-select">
-            <option value="150">Очистка кровли от снега (150 ₽/м²)</option>
-            <option value="300">Удаление сосулек (300 ₽/пог.м)</option>
-            <option value="450">Герметизация швов (450 ₽/пог.м)</option>
-            <option value="600">Ремонт мягкой кровли (600 ₽/м²)</option>
-            <option value="350">Покраска фасада (350 ₽/м²)</option>
-            <option value="3000">Монтаж вывесок (3000 ₽/шт)</option>
-            <option value="400">Монтаж сеток от птиц (400 ₽/пог.м)</option>
-          </select>
+  <!-- Город -->
+  <section class="section section--city" id="city">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Работы на высоте в любое время года</h2>
+        <div class="season-switch" role="group" aria-label="Выбрать сезон">
+          <button class="season-button is-active" type="button" data-season="winter" aria-pressed="true">Зима</button>
+          <button class="season-button" type="button" data-season="summer" aria-pressed="false">Лето</button>
         </div>
-        <div class="calc-group">
-          <label for="calcVolume">Объём работ</label>
-          <input type="number" id="calcVolume" class="calc-input" placeholder="Например: 500" min="1">
+        <ol class="city-list" aria-label="Виды работ"></ol>
+      </div>
+      <div class="section-body">
+        <p class="section-lead" id="cityLead">Зимние работы на хрущёвках и доходных домах Петербурга. Выберите точку на миниатюре или вид работ в списке.</p>
+
+        <div class="city" data-season="winter" data-active="roof" style="--spot-x:20%;--spot-y:30.5%">
+          <img class="city-img" id="cityImage"
+               src="images/city/piter-yard.webp"
+               srcset="images/city/piter-yard-1024.webp 1024w, images/city/piter-yard.webp 1536w"
+               sizes="(max-width: 820px) 100vw, 780px"
+               width="1536" height="1024"
+               alt="Петербургский двор в снегу: хрущёвки с сосульками на кровле, панельный дом с альпинистом на швах, доходный дом с аркой, сетка от птиц на балконе; вдали купол Исаакиевского собора и шпиль"
+               loading="lazy" decoding="async">
+          <span class="city-spot" aria-hidden="true"></span>
+          <div class="city-hotspots">
+
+          </div>
         </div>
-        <div class="calc-row">
-          <div class="calc-group">
-            <label for="calcComplexity">Сложность</label>
-            <select id="calcComplexity" class="calc-select">
-              <option value="1">Стандартная (×1)</option>
-              <option value="1.2">Выше среднего (×1.2)</option>
-              <option value="1.5">Высокая (×1.5)</option>
+
+        <div class="city-detail" aria-live="polite">
+          <a class="city-detail-visual" id="cityServiceImageLink" href="roof-cleaning/index.html" aria-label="Этапы и условия: очистка кровли">
+            <img class="city-detail-image" id="cityDetailImage" src="images/city/winter-roof.webp" alt="Альпинист в защитной экипировке очищает кровлю" loading="lazy" decoding="async">
+          </a>
+          <div class="city-detail-copy">
+            <p class="city-detail-meta"><span id="cityNum">01</span><span class="city-detail-sep">/</span><span id="cityCount">05</span><span class="city-detail-price" id="cityPrice">от 150 ₽/м²</span></p>
+            <h3 id="cityTitle">Кровли и наледь</h3>
+            <p id="cityText">Очистка кровель от снега и наледи, удаление сосулек, аварийное вскрытие. Выезд в день обращения.</p>
+          </div>
+          <div class="city-detail-actions">
+            <a href="#contact" class="btn btn-secondary" id="cityQuoteLink">Рассчитать смету</a>
+            <a href="roof-cleaning/index.html" class="city-service-link" id="cityServiceLink">Этапы и условия <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section class="section" id="services">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Услуги Север-Альп</h2>
+      </div>
+      <div class="section-body">
+        <p class="section-lead">Полный спектр работ на высоте для УК и ТСЖ</p>
+
+        <div class="service-grid">
+          <article class="service">
+            <p class="service-badge">Зимний сезон</p>
+            <h3>Очистка кровель от снега и наледи</h3>
+            <p>Удаление снежных масс, сосулек, наледи с крыш любой сложности.</p>
+            <ul class="ticks">
+              <li>Очистка плоских и скатных кровель</li>
+              <li>Удаление сосулек и наледи</li>
+              <li>Аварийное вскрытие кровли</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <h3>Герметизация межпанельных швов</h3>
+            <p>Профессиональная герметизация стыков и швов фасадов.</p>
+            <ul class="ticks">
+              <li>Первичная герметизация</li>
+              <li>Ремонт существующей герметизации</li>
+              <li>Утепление швов</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <h3>Ремонт фасадов и кровли</h3>
+            <p>Ремонтные работы на высоте: штукатурка, покраска, ремонт кровли.</p>
+            <ul class="ticks">
+              <li>Ремонт мягкой кровли</li>
+              <li>Антикоррозийная обработка</li>
+              <li>Покраска фасадов</li>
+            </ul>
+          </article>
+
+          <article class="service">
+            <h3>Монтажные работы</h3>
+            <p>Монтаж и демонтаж вывесок, антенн, грозозащиты, сеток от птиц.</p>
+            <ul class="ticks">
+              <li>Монтаж вывесок и баннеров</li>
+              <li>Установка антенн и грозозащиты</li>
+              <li>Монтаж сеток от птиц</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как работаем -->
+  <section class="section" id="process">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Как работает Север-Альп</h2>
+      </div>
+      <div class="section-body">
+        <p class="section-lead">Прозрачный процесс от заявки до закрывающих документов</p>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Заявка и выезд</h3>
+            <p>Бесплатный выезд на объект в течение 24 часов.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>Смета и договор</h3>
+            <p>Прозрачная смета без скрытых платежей. Договор с фиксированной ценой.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Выполнение работ</h3>
+            <p>Работы строго по технологии. Регулярные фотоотчёты.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
+            <h3>Документы и гарантия</h3>
+            <p>Полный пакет документов и гарантия 12–36 месяцев.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Цены -->
+  <section class="section" id="prices">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Ориентировочные цены</h2>
+      </div>
+      <div class="section-body">
+        <p class="section-lead">Точная стоимость определяется после осмотра</p>
+
+        <div class="price-table-wrapper">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th scope="col">Вид работ</th>
+                <th scope="col">Единица</th>
+                <th scope="col" class="num">Цена от</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Очистка кровли от снега</td><td>1 кв.м</td><td class="num">150 ₽</td></tr>
+              <tr><td>Удаление сосулек и наледи</td><td>1 пог.м</td><td class="num">300 ₽</td></tr>
+              <tr><td>Герметизация межпанельных швов</td><td>1 пог.м</td><td class="num">450 ₽</td></tr>
+              <tr><td>Ремонт мягкой кровли</td><td>1 кв.м</td><td class="num">600 ₽</td></tr>
+              <tr><td>Покраска фасада</td><td>1 кв.м</td><td class="num">350 ₽</td></tr>
+              <tr><td>Монтаж вывесок</td><td>1 шт</td><td class="num">3 000 ₽</td></tr>
+              <tr><td>Монтаж сеток от птиц</td><td>1 пог.м</td><td class="num">400 ₽</td></tr>
+              <tr><td>Установка грозозащиты</td><td>1 комплект</td><td class="num">8 000 ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="price-note">
+          <p>Работаем с бюджетными и коммерческими объектами. Полный пакет документов.</p>
+          <a href="#contact" class="btn btn-secondary">Заказать расчёт сметы</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Калькулятор -->
+  <section class="calculator" id="calculator">
+    <div class="container">
+      <div class="calc-head">
+        <h2 class="section-title section-title--light">Быстрый расчёт стоимости</h2>
+        <p class="section-lead section-lead--light">Узнайте ориентировочную стоимость за 30 секунд</p>
+      </div>
+
+      <div class="calc-panel">
+        <form class="calc-form" autocomplete="off">
+          <div class="field">
+            <label for="calcService">Тип работ</label>
+            <select id="calcService" name="type">
+              <option value="150">Очистка кровли от снега — 150 ₽/м²</option>
+              <option value="300">Удаление сосулек — 300 ₽/пог.м</option>
+              <option value="450">Герметизация швов — 450 ₽/пог.м</option>
+              <option value="600">Ремонт мягкой кровли — 600 ₽/м²</option>
+              <option value="350">Покраска фасада — 350 ₽/м²</option>
+              <option value="3000">Монтаж вывесок — 3 000 ₽/шт</option>
+              <option value="400">Монтаж сеток от птиц — 400 ₽/пог.м</option>
             </select>
           </div>
-          <div class="calc-group">
+
+          <div class="field-row">
+            <div class="field">
+              <label for="calcVolume">Объём работ</label>
+              <input type="number" id="calcVolume" name="volume" min="1" step="1" inputmode="numeric" placeholder="Например, 500">
+            </div>
+            <div class="field">
+              <label for="calcComplexity">Сложность</label>
+              <select id="calcComplexity" name="complexity">
+                <option value="1">Стандартная</option>
+                <option value="1.2">Выше среднего</option>
+                <option value="1.5">Высокая</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
             <label for="calcUrgency">Срочность</label>
-            <select id="calcUrgency" class="calc-select">
-              <option value="1">Плановая (×1)</option>
-              <option value="1.3">В течение 3 дней (×1.3)</option>
-              <option value="1.5">Аварийная / сегодня (×1.5)</option>
+            <select id="calcUrgency" name="urgency">
+              <option value="1">Плановая</option>
+              <option value="1.3">В течение 3 дней</option>
+              <option value="1.5">Аварийная, сегодня</option>
             </select>
-          </div>
-        </div>
-        <button class="btn btn-accent btn-full" onclick="calculatePrice()">Рассчитать стоимость</button>
-      </div>
-      <div class="calc-result" id="calcResult">
-        <div class="calc-result-title">Ориентировочная стоимость:</div>
-        <div class="calc-result-price" id="calcPrice">0 ₽</div>
-        <div class="calc-breakdown" id="calcBreakdown" style="display:none;">
-          <div class="calc-breakdown-row">
-            <span>Базовая цена:</span>
-            <span id="breakBase">0 ₽</span>
-          </div>
-          <div class="calc-breakdown-row">
-            <span>Сложность:</span>
-            <span id="breakComplexity">×1</span>
-          </div>
-          <div class="calc-breakdown-row">
-            <span>Срочность:</span>
-            <span id="breakUrgency">×1</span>
-          </div>
-        </div>
-        <div class="calc-note">* Точная стоимость определяется после осмотра</div>
-        <a href="#contact" class="btn btn-primary">Заказать точный расчёт</a>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
-  
-<!-- Районы -->
-<section class="regions">
-  <div class="container">
-    <h2 class="section-title">Районы работы</h2>
-    <p class="section-subtitle">Север-Альп работает по всему СПб и Ленинградской области</p>
-    <div class="regions-grid">
-      <div class="region-item">📍 Центральный</div>
-      <div class="region-item">📍 Адмиралтейский</div>
-      <div class="region-item">📍 Василеостровский</div>
-      <div class="region-item">📍 Петроградский</div>
-      <div class="region-item">📍 Московский</div>
-      <div class="region-item">📍 Фрунзенский</div>
-      <div class="region-item">📍 Невский</div>
-      <div class="region-item">📍 Калининский</div>
-      <div class="region-item">📍 Выборгский</div>
-      <div class="region-item">📍 Приморский</div>
-      <div class="region-item">📍 Красногвардейский</div>
-      <div class="region-item">📍 Кировский</div>
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
-  
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="container">
-    <h2 class="section-title">Частые вопросы</h2>
-    <p class="section-subtitle">Ответы на самые популярные вопросы</p>
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Работаете ли вы по договору с юридическими лицами?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Да, мы работаем по договору с ИП, ООО, УК и ТСЖ. Полный пакет закрывающих документов: акты, счета-фактуры, договор. Работаем с НДС и без.
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Почему у вас цены ниже рынка?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Мы работаем напрямую, без посредников. У нас небольшая бригада и низкие накладные расходы. Это позволяет предлагать цены на 15–25% ниже рынка.
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Как быстро вы можете выехать на объект?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          В аварийных ситуациях — в день обращения. Плановые работы — в течение 1–3 дней после согласования сметы.
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Застрахована ли ваша ответственность?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Да, у нас страхование ответственности на 2 млн рублей на каждый объект. Копия полиса предоставляется по запросу.
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Можно ли посмотреть ваши допуски и удостоверения?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Конечно. Все документы предоставляем при заключении договора. Также можем выслать сканы на email заранее.
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Работаете ли вы в выходные и праздники?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Да, мы работаем 7 дней в неделю, включая праздники. Аварийные выезды — круглосуточно.
-        </div>
-      </div>
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Какие гарантии вы предоставляете?</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Гарантия на все работы от 12 до 36 месяцев. Для новых клиентов — расширенная гарантия 24 месяца.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="floor-divider"></div>
-  
-<!-- Контакты -->
-<section class="contact" id="contact">
-  <div class="container">
-    <h2 class="section-title">Свяжитесь с Север-Альп</h2>
-    <p class="section-subtitle">Оставьте заявку — свяжемся в течение 30 минут</p>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <div class="contact-details">
-          <div class="contact-item">
-            <div class="contact-icon">📞</div>
-            <div>
-              <strong>Телефон</strong>
-              <a href="tel:+79522217878">+7 (952) 221-78-78</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">✉️</div>
-            <div>
-              <strong>Email</strong>
-              <a href="mailto:info@sever-alp.ru">info@sever-alp.ru</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">💬</div>
-            <div>
-              <strong>WhatsApp / Telegram</strong>
-              <a href="https://wa.me/79991234567">Написать в мессенджер</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">📍</div>
-            <div>
-              <strong>Работаем</strong>
-              <span>Санкт-Петербург и Ленинградская область</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">🕐</div>
-            <div>
-              <strong>Режим работы</strong>
-              <span>Ежедневно, круглосуточно. Аварийные выезды — 24/7</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="contact-form-wrapper">
-        <form id="contactForm" class="contact-form">
-          <h3>Оставить заявку на расчёт сметы</h3>
-          <div class="form-group">
-            <label for="name">Ваше имя *</label>
-            <input type="text" id="name" name="name" required>
-          </div>
-          <div class="form-group">
-            <label for="phone">Телефон *</label>
-            <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
-          </div>
-          <div class="form-group">
-            <label for="company">Организация (УК / ТСЖ)</label>
-            <input type="text" id="company" name="company" placeholder="Например: ТСЖ «Невское»">
-          </div>
-          <div class="form-group">
-            <label for="address">Адрес объекта</label>
-            <input type="text" id="address" name="address" placeholder="Санкт-Петербург, ул. ...">
-          </div>
-          <div class="form-group">
-            <label for="service">Тип работ</label>
-            <select id="service" name="service">
-              <option value="">Выберите тип работ</option>
-              <option>Очистка кровли от снега</option>
-              <option>Удаление сосулек и наледи</option>
-              <option>Герметизация швов</option>
-              <option>Ремонт кровли</option>
-              <option>Покраска фасада</option>
-              <option>Монтажные работы</option>
-              <option>Другое</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">Краткое описание задачи</label>
-            <textarea id="message" name="message" rows="3" placeholder="Опишите проблему или задачу..."></textarea>
-          </div>
-          <!-- Согласие на обработку ПД -->
-          <div class="consent-block">
-            <label class="consent-label">
-              <input type="checkbox" name="consent" required class="consent-checkbox">
-              <span class="consent-text">
-                Нажимая кнопку, вы соглашаетесь с 
-                <a href="privacy.html" class="consent-link" data-popup="privacy">политикой обработки персональных данных</a>
-              </span>
-            </label>
-          </div>
-          <button type="submit" class="btn btn-accent btn-full">Отправить заявку</button>
-          <div class="form-note">
-            Нажимая кнопку, вы соглашаетесь с обработкой персональных данных
           </div>
         </form>
+
+        <div class="calc-result" aria-live="polite">
+          <p class="calc-result-label">Ориентировочная стоимость</p>
+          <p class="calc-price" id="calcPrice">—</p>
+          <dl class="calc-breakdown">
+            <div><dt>Базовая цена</dt><dd id="breakBase">—</dd></div>
+            <div><dt>Сложность</dt><dd id="breakComplexity">×1</dd></div>
+            <div><dt>Срочность</dt><dd id="breakUrgency">×1</dd></div>
+          </dl>
+          <p class="calc-note">Точная стоимость — после осмотра объекта.</p>
+          <a href="#contact" class="btn btn-primary">Заказать точную смету</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- Районы -->
+  <section class="section" id="regions">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Районы работы</h2>
+      </div>
+      <div class="section-body">
+        <p class="section-lead">Север-Альп работает по всему СПб и Ленинградской области</p>
+        <ul class="region-list">
+          <li>Центральный</li>
+          <li>Адмиралтейский</li>
+          <li>Василеостровский</li>
+          <li>Петроградский</li>
+          <li>Московский</li>
+          <li>Фрунзенский</li>
+          <li>Невский</li>
+          <li>Калининский</li>
+          <li>Выборгский</li>
+          <li>Приморский</li>
+          <li>Красногвардейский</li>
+          <li>Кировский</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Частые вопросы</h2>
+      </div>
+      <div class="section-body">
+        <p class="section-lead">Ответы на самые популярные вопросы</p>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Работаете ли вы по договору с юридическими лицами?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Да, мы работаем по договору с ИП, ООО, УК и ТСЖ. Полный пакет закрывающих документов: акты, счета-фактуры, договор. Работаем с НДС и без.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Почему у вас цены ниже рынка?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Мы работаем напрямую, без посредников. У нас небольшая бригада и низкие накладные расходы. Это позволяет предлагать цены на 15–25% ниже рынка.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Как быстро вы можете выехать на объект?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              В аварийных ситуациях — в день обращения. Плановые работы — в течение 1–3 дней после согласования сметы.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Застрахована ли ваша ответственность?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Да, у нас страхование ответственности на 2 млн рублей на каждый объект. Копия полиса предоставляется по запросу.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Можно ли посмотреть ваши допуски и удостоверения?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Конечно. Все документы предоставляем при заключении договора. Также можем выслать сканы на email заранее.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Работаете ли вы в выходные и праздники?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Да, мы работаем 7 дней в неделю, включая праздники. Аварийные выезды — круглосуточно.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Какие гарантии вы предоставляете?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Гарантия на все работы от 12 до 36 месяцев. Для новых клиентов — расширенная гарантия 24 месяца.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="section" id="contact">
+    <div class="container section-grid">
+      <div class="section-rail">
+        <h2 class="section-title">Свяжитесь с Север-Альп</h2>
+      </div>
+      <div class="section-body">
+        <p class="section-lead">Оставьте заявку — свяжемся в течение 30 минут</p>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-row">
+              <span class="contact-label">Телефон</span>
+              <a href="tel:+79522217878">+7 (952) 221-78-78</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <a href="mailto:info@sever-alp.ru">info@sever-alp.ru</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Мессенджер</span>
+              <a href="https://wa.me/79522217878" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Работаем</span>
+              <span>Санкт-Петербург и Ленинградская область</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Режим работы</span>
+              <span>Ежедневно, круглосуточно. Аварийные выезды 24/7</span>
+            </div>
+          </div>
+
+          <div class="contact-form-wrapper">
+            <form id="contactForm" class="contact-form">
+              <h3>Оставить заявку на расчёт сметы</h3>
+              <div class="field">
+                <label for="name">Ваше имя *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="phone">Телефон *</label>
+                  <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="field">
+                  <label for="company">Организация</label>
+                  <input type="text" id="company" name="company" placeholder="ТСЖ «Невское»">
+                </div>
+              </div>
+              <div class="field">
+                <label for="address">Адрес объекта</label>
+                <input type="text" id="address" name="address" placeholder="Санкт-Петербург, ул. ...">
+              </div>
+              <div class="field">
+                <label for="service">Тип работ</label>
+                <select id="service" name="service">
+                  <option value="">Выберите тип работ</option>
+                  <option value="roof-cleaning">Очистка кровли от снега</option>
+                  <option value="roof-ice">Удаление сосулек и наледи</option>
+                  <option value="sealing">Герметизация швов</option>
+                  <option value="facade-repair">Ремонт фасада и кровли</option>
+                  <option value="painting">Покраска фасада</option>
+                  <option value="klining">Высотная мойка окон и фасадов</option>
+                  <option value="air-conditioners">Установка кондиционеров</option>
+                  <option value="pipes">Монтаж труб и водостоков</option>
+                  <option value="plastering">Штукатурка фасада</option>
+                  <option value="high-mounting">Монтажные работы</option>
+                  <option value="bird-nets">Сетки от птиц</option>
+                  <option value="other">Другое</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="message">Краткое описание задачи</label>
+                <textarea id="message" name="message" rows="3" placeholder="Опишите проблему или задачу..."></textarea>
+              </div>
+
+              <!-- Ловушка для ботов: люди этого поля не видят -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Не заполняйте это поле</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="consent-block">
+                <label class="consent-label">
+                  <input type="checkbox" name="consent" required class="consent-checkbox">
+                  <span class="consent-text">
+                    Отправляя заявку, вы соглашаетесь с
+                    <a href="privacy.html" class="consent-link">политикой обработки персональных данных</a>
+                  </span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <!-- Футер -->
 <footer class="footer">
   <div class="container">
-    <div class="footer-content">
-      <div class="footer-info">
+    <div class="footer-grid">
+      <div class="footer-brand">
         <img src="images/logo/full_1.svg" alt="Север-Альп" class="footer-logo">
-        <h3>⛰️ Север-Альп</h3>
         <p>Промышленный альпинизм для УК и ТСЖ</p>
-        <p>ИП Кузнецов Е.Л. | ИНН 351201040319</p>
+        <p class="footer-legal">ИП Кузнецов Е.Л. · ИНН 351201040319</p>
       </div>
-      <div class="footer-links">
-        <h4>Навигация</h4>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <h4>Разделы</h4>
         <a href="#about">О компании</a>
-        <a href="#portfolio">Портфолио</a>
+        <a href="#safety">Документы</a>
+        <a href="#city">Двор</a>
         <a href="#services">Услуги</a>
         <a href="#prices">Цены</a>
         <a href="#calculator">Калькулятор</a>
-        <a href="#faq">FAQ</a>
-      </div>
+      </nav>
       <div class="footer-contacts">
-        <h4>Контакты</h4>
-        <a href="https://t.me/ТВОЙ_НИК" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://max.ru/ТВОЙ_НИК" target="_blank" rel="noopener">Max</a>
-        <a href="https://wa.me/79991234567" target="_blank" rel="noopener">WhatsApp</a>
+        <h4>Связаться</h4>
         <a href="tel:+79522217878">+7 (952) 221-78-78</a>
+        <a href="mailto:info@sever-alp.ru">info@sever-alp.ru</a>
+        <a href="https://t.me/sever_alp" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/79522217878" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="privacy.html">Политика обработки данных</a>
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 Север-Альп. Все права защищены.
+      <span>© 2026 Север-Альп</span>
+      <span>Санкт-Петербург</span>
     </div>
   </div>
 </footer>
 
 <!-- Плавающие кнопки -->
 <div class="floating-buttons">
-  <!-- Telegram -->
-  <a href="https://t.me/ТВОЙ_НИК" class="float-btn telegram" title="Telegram" target="_blank" rel="noopener">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+  <a href="https://t.me/sever_alp" class="float-btn" title="Telegram" target="_blank" rel="noopener" aria-label="Telegram">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
     </svg>
   </a>
-  
-<!-- Max -->
-  <a href="https://max.ru/ТВОЙ_НИК" class="float-btn max" title="Max" target="_blank" rel="noopener">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
-      <path d="M12 2C6.48 2 2 6.48 2 12c0 1.33.26 2.61.74 3.79L2 22l6.21-.74A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.43 0-2.79-.3-4.02-.83l-.29-.14-3.02.36.36-3.02-.14-.29A7.96 7.96 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/>
-      <path d="M12 6c-3.31 0-6 2.69-6 6 0 1.01.25 1.97.7 2.8l.5.93-.36 2.54 2.54-.36.93.5c.83.45 1.79.7 2.8.7 3.31 0 6-2.69 6-6s-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
-    </svg>
-  </a>
-  
-  <!-- WhatsApp -->
-  <a href="https://wa.me/79991234567" class="float-btn whatsapp" title="WhatsApp" target="_blank" rel="noopener">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+  <a href="https://wa.me/79522217878" class="float-btn" title="WhatsApp" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
   </a>
-  
-  <!-- Телефон -->
-  <a href="tel:+79522217878" class="float-btn phone" title="Позвонить">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
-      <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+  <a href="tel:+79522217878" class="float-btn float-btn--accent" title="Позвонить" aria-label="Позвонить">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M6.5 3.5h2.2l1.4 3.2-1.7 1.4a11 11 0 0 0 5.5 5.5l1.4-1.7 3.2 1.4v2.2a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>
     </svg>
   </a>
 </div>
 
-<!-- Pop-up exit-intent -->
-<div class="popup-overlay" id="popup">
+<!-- Pop-up -->
+<div class="popup-overlay" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
   <div class="popup">
-    <button class="popup-close" id="popupClose">×</button>
-    <div class="popup-icon">❄️</div>
-    <h3>Зимняя акция от Север-Альп!</h3>
-    <p>Очистка кровель от снега и наледи со скидкой <strong>15%</strong> при заказе до 31 декабря.</p>
-    <a href="#contact" class="btn btn-accent" onclick="closePopup()">Получить скидку</a>
+    <button class="popup-close" id="popupClose" type="button" aria-label="Закрыть">×</button>
+    <p class="popup-season">Зимний сезон</p>
+    <h3 id="popupTitle">Очистка кровли со скидкой 15%</h3>
+    <p>При заказе до 31 декабря. Выезд инженера и смета — бесплатно.</p>
+    <a href="#contact" class="btn btn-primary btn-full" data-close-popup>Получить скидку</a>
   </div>
 </div>
 
-<!-- Скрипты -->
 <script src="js/main.js"></script>
 <script src="js/form.js"></script>
-
 </body>
 </html>

@@ -1,73 +1,92 @@
 // ============================================
-// НАСТРОЙКИ (ЗАМЕНИ НА СВОИ!)
+// ОТПРАВКА ЗАЯВКИ
 // ============================================
-// 1. Создай бота через @BotFather в Telegram
-// 2. Получи токен (например: 7123456789:AAH...)
-// 3. Узнай свой chat_id через @userinfobot
-const TELEGRAM_CONFIG = {
-  botToken: 'СЮДА_ВСТАВЬ_ТОКЕН_БОТА',
-  chatId: 'СЮДА_ВСТАВЬ_CHAT_ID'
-};
+// Токен Telegram и chat_id намеренно НЕ хранятся в браузерном коде:
+// заявка уходит на собственный эндпоинт /api/lead, а тот уже
+// пересылает её в Telegram, используя секреты из окружения сервера.
+const LEAD_ENDPOINT = 'api/lead';
 
-// ============================================
-// ОБРАБОТКА ФОРМЫ
-// ============================================
 const contactForm = document.getElementById('contactForm');
 
 if (contactForm) {
-  contactForm.addEventListener('submit', async function(e) {
+  const statusEl = document.getElementById('formStatus');
+  const consent = contactForm.querySelector('input[name="consent"]');
+  const consentBlock = contactForm.querySelector('.consent-block');
+  const startedAt = Date.now();
+
+  const setStatus = (message, kind) => {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.remove('is-ok', 'is-error');
+    if (kind) statusEl.classList.add('is-' + kind);
+  };
+
+  if (consent) {
+    consent.addEventListener('change', () => {
+      if (consentBlock) consentBlock.classList.remove('error');
+    });
+  }
+
+  contactForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    
+
+    if (consent && !consent.checked) {
+      if (consentBlock) {
+        consentBlock.classList.add('error');
+        consentBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => consentBlock.classList.remove('error'), 2500);
+      }
+      setStatus('Отметьте согласие на обработку персональных данных.', 'error');
+      return;
+    }
+
     const formData = new FormData(this);
-    const name = formData.get('name') || 'не указано';
-    const phone = formData.get('phone') || 'не указан';
-    const company = formData.get('company') || 'не указана';
-    const address = formData.get('address') || 'не указан';
-    const service = formData.get('service') || 'не выбран';
-    const message = formData.get('message') || 'нет описания';
-    
-    // Формируем красивое сообщение
-    const text = `🔔 *НОВАЯ ЗАЯВКА с сайта Север-Альп*
-    
-👤 *Имя:* ${name}
-📞 *Телефон:* ${phone}
-🏢 *Организация:* ${company}
-📍 *Адрес:* ${address}
-🔧 *Тип работ:* ${service}
+    const value = (key) => (formData.get(key) || '').toString().trim();
 
-💬 *Описание:*
-${message}
+    const payload = {
+      name: value('name'),
+      phone: value('phone'),
+      company: value('company'),
+      address: value('address'),
+      service: value('service'),
+      message: value('message'),
+      website: value('website'),          // поле-ловушка: человек его не видит
+      elapsed: Math.round((Date.now() - startedAt) / 1000)
+    };
 
-🕐 ${new Date().toLocaleString('ru-RU')}`;
-    
+    if (!payload.name || !payload.phone) {
+      setStatus('Укажите имя и телефон — без них не сможем связаться.', 'error');
+      return;
+    }
+
     const submitBtn = this.querySelector('button[type="submit"]');
     const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Отправка...';
+    submitBtn.textContent = 'Отправляем…';
     submitBtn.disabled = true;
-    
+    setStatus('', null);
+
     try {
-      const response = await fetch(
-        `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CONFIG.chatId,
-            text: text,
-            parse_mode: 'Markdown'
-          })
-        }
-      );
-      
-      if (response.ok) {
-        alert('✅ Заявка отправлена! Свяжусь с вами в течение 30 минут.');
-        contactForm.reset();
-      } else {
-        throw new Error('Ошибка отправки');
+      const response = await fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.status === 429) {
+        setStatus('Слишком много заявок подряд. Позвоните: +7 (952) 221-78-78', 'error');
+        return;
       }
+
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+
+      this.reset();
+      setStatus('Заявка отправлена. Свяжемся в течение 30 минут.', 'ok');
     } catch (error) {
-      console.error('Ошибка:', error);
-      alert('❌ Ошибка отправки. Позвоните нам: +7 (999) 123-45-67');
+      console.error('Ошибка отправки заявки:', error);
+      setStatus('Не удалось отправить. Позвоните: +7 (952) 221-78-78', 'error');
     } finally {
       submitBtn.textContent = originalText;
       submitBtn.disabled = false;

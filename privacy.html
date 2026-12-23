@@ -4,68 +4,126 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Политика обработки персональных данных — Север-Альп</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo/icon_1.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      line-height: 1.7;
-      color: #3d2f14;
-      background-color: #d4b878;
-      background-image: url('images/facade/facade_home.png');
-      background-size: 512px 512px;
-      background-repeat: repeat;
-      background-attachment: fixed;
-      padding: 40px 20px;
+    :root {
+      --ink: #102C42;
+      --paper: #FBFAF7;
+      --paper-2: #F2EDE3;
+      --line: #DED7C9;
+      --flare: #C74A14;
+      --muted: #5C6B77;
     }
-    .container {
-      max-width: 800px;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--paper);
+      padding: 0 0 64px;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 48px;
+    }
+    .topbar-inner {
+      max-width: 860px;
       margin: 0 auto;
-      background: #fdfbf4;
-      padding: 50px;
-      border-radius: 12px;
-      border: 1px solid #d4c5a0;
-      box-shadow: 0 10px 30px rgba(107, 90, 63, 0.15);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .topbar a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .topbar a:hover { color: var(--flare); }
+    .topbar .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .topbar .brand img { height: 30px; }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
     }
     h1 {
-      font-size: 28px;
-      color: #3d2f14;
-      margin-bottom: 30px;
-      text-align: center;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      text-wrap: balance;
     }
     h2 {
-      font-size: 20px;
-      color: #3d2f14;
-      margin: 30px 0 15px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #d4c5a0;
+      font-size: 21px;
+      line-height: 1.3;
+      margin: 40px 0 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
     }
-    p { margin-bottom: 15px; color: #6b5a3f; }
-    ul { margin: 15px 0 15px 25px; color: #6b5a3f; }
-    li { margin-bottom: 8px; }
+    p { margin-bottom: 14px; max-width: 68ch; }
+    ul { margin: 12px 0 16px 0; max-width: 68ch; }
+    li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+    }
+    li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 8px;
+      height: 1.5px;
+      background: var(--flare);
+    }
+    a { color: var(--ink); text-decoration-color: rgba(199,74,20,.5); text-underline-offset: 2px; }
+    a:hover { color: var(--flare); }
     .back-link {
-      display: inline-block;
-      margin-top: 30px;
-      color: #8b7355;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 40px;
+      padding: 12px 20px;
+      background: var(--ink);
+      color: #fff;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
+      font-size: 15px;
+      border-radius: 2px;
     }
-    .back-link:hover { color: #3d2f14; }
-    .update-date {
-      text-align: center;
-      color: #8b7355;
-      font-size: 14px;
-      margin-top: 30px;
-      font-style: italic;
-    }
-    @media (max-width: 768px) {
-      .container { padding: 25px 20px; }
-      h1 { font-size: 22px; }
+    .back-link:hover { background: #1B3B54; color: #fff; }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .topbar-inner { padding: 14px 20px; }
+      .container { padding: 0 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><img src="images/logo/icon_1.svg" alt="">Север-Альп</a>
+      <a href="index.html">На главную</a>
+    </div>
+  </header>
+  <main class="container">
     <h1>Политика обработки персональных данных</h1>
+    <p class="meta">Редакция от 8 декабря 2026 года</p>
     
     <h2>1. Общие положения</h2>
     <p>Настоящая Политика обработки персональных данных (далее — Политика) разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению их безопасности, предпринимаемые <strong>ИП Кузнецов Е.Л.</strong> (ИНН 351201040319, далее — Оператор).</p>
@@ -118,17 +176,15 @@
     </ul>
     
     <h2>9. Как отозвать согласие</h2>
-    <p>Для отзыва согласия на обработку персональных данных необходимо направить письменное заявление на email: <a href="mailto:info@sever-alp.ru" style="color: #8b7355;">info@sever-alp.ru</a> или по адресу регистрации ИП.</p>
+    <p>Для отзыва согласия на обработку персональных данных необходимо направить письменное заявление на email: <a href="mailto:info@sever-alp.ru">info@sever-alp.ru</a> или по адресу регистрации ИП.</p>
     
     <h2>10. Контактная информация Оператора</h2>
     <p><strong>ИП Кузнецов Е.Л.</strong><br>
     ИНН: 351201040319<br>
-    Email: <a href="mailto:info@sever-alp.ru" style="color: #8b7355;">info@sever-alp.ru</a><br>
-    Телефон: <a href="tel:+79522217878" style="color: #8b7355;">+7 (952) 221-78-78</a></p>
-    
-    <p class="update-date">Дата обновления: 8 декабря 2026 г.</p>
+    Email: <a href="mailto:info@sever-alp.ru">info@sever-alp.ru</a><br>
+    Телефон: <a href="tel:+79522217878">+7 (952) 221-78-78</a></p>
     
     <a href="index.html" class="back-link">← Вернуться на сайт</a>
-  </div>
+  </main>
 </body>
 </html>

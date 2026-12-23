@@ -17,3 +17,5 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+# Секреты сервера
+api/sever-alp-secrets.php

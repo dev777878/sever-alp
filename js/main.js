@@ -1,183 +1,405 @@
 // ============================================
-// ПЕРЕКЛЮЧЕНИЕ ШАПКИ НА ГРАНИЦЕ HERO
+// СЕВЕР-АЛЬП — интерфейс
 // ============================================
-(function() {
-  const header = document.querySelector('.header');
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- Hero: сначала сцена очищается, затем появляется текст ---
+  (function () {
+    const root = document.documentElement;
+    const hero = document.querySelector('.hero');
+    const media = document.querySelector('.hero-media');
+    if (!hero || !media) return;
+
+    const play = () => {
+      if (reduceMotion) {
+        root.classList.remove('hero-pending');
+        return;
+      }
+      // CSS-анимации с both удерживают стартовое состояние до своей задержки,
+      // поэтому снимаем глобальное скрытие сразу — текст проявится без паузы.
+      root.classList.add('hero-playing');
+      root.classList.remove('hero-pending');
+    };
+
+    let started = false;
+    const startOnce = () => {
+      if (started) return;
+      started = true;
+      play();
+    };
+
+    const backgroundUrl = new URL('images/hero/hero-cleaner.webp', document.baseURI).href;
+    const preload = new Image();
+    preload.onload = startOnce;
+    preload.onerror = startOnce;
+    preload.src = backgroundUrl;
+    if (preload.complete && preload.naturalWidth) startOnce();
+  })();
+
+  // --- Шапка: тёмная поверх hero, светлая после него ---
+  const header = document.getElementById('header');
   const hero = document.querySelector('.hero');
-  
-  if (!header || !hero) return;
 
-  let ticking = false;
+  if (header && hero) {
+    let ticking = false;
 
-  function updateHeader() {
-    // Получаем нижнюю границу Hero
-    const heroBottom = hero.getBoundingClientRect().bottom;
-    const headerHeight = header.offsetHeight;
-    
-    // Если нижняя граница Hero выше верха шапки — значит шапка уже на штукатурке
-    if (heroBottom <= headerHeight) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-    
-    ticking = false;
+    const updateHeader = () => {
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      header.classList.toggle('scrolled', heroBottom <= header.offsetHeight);
+      ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateHeader);
+    updateHeader();
   }
 
-  window.addEventListener('scroll', function() {
-    if (!ticking) {
-      requestAnimationFrame(updateHeader);
-      ticking = true;
+  // --- Интерактивный город: сезон, список и точки на миниатюре ---
+  (function () {
+    const city = document.querySelector('.city');
+    if (!city) return;
+
+    const list = document.querySelector('.city-list');
+    const image = document.getElementById('cityImage');
+    const lead = document.getElementById('cityLead');
+    const numOut = document.getElementById('cityNum');
+    const countOut = document.getElementById('cityCount');
+    const titleOut = document.getElementById('cityTitle');
+    const textOut = document.getElementById('cityText');
+    const priceOut = document.getElementById('cityPrice');
+    const detailImage = document.getElementById('cityDetailImage');
+    const detailImageLink = document.getElementById('cityServiceImageLink');
+    const serviceLink = document.getElementById('cityServiceLink');
+    const quoteLink = document.getElementById('cityQuoteLink');
+    const seasonButtons = Array.from(document.querySelectorAll('.season-button'));
+
+    const seasons = {
+      winter: {
+        lead: 'Зимние работы на хрущёвках и доходных домах Петербурга. Выберите точку на миниатюре или вид работ в списке.',
+        image: 'images/city/piter-yard.webp',
+        srcset: 'images/city/piter-yard-1024.webp 1024w, images/city/piter-yard.webp 1536w',
+        alt: 'Зимний миниатюрный двор в центре Петербурга: хрущёвки с сосульками, альпинист на панельных швах, доходный дом с аркой и сетка на балконе; вдали купол и шпиль.',
+        initial: 'roof',
+        items: [
+          { id: 'roof', slug: 'roof-cleaning', image: 'images/city/winter-roof.webp', title: 'Кровли и наледь', text: 'Очистка кровель от снега и наледи, удаление сосулек, аварийное вскрытие. Выезд в день обращения.', price: 'от 150 ₽/м²', x: 20, y: 30.5 },
+          { id: 'seams', slug: 'sealing', image: 'images/city/winter-seams.webp', title: 'Межпанельные швы', text: 'Герметизация и ремонт стыков панельных домов, утепление швов. Гарантия до 36 месяцев.', price: 'от 450 ₽/пог.м', x: 44.3, y: 21.5 },
+          { id: 'facade', slug: 'facade-repair', image: 'images/city/winter-facade.webp', title: 'Фасады и ремонт', text: 'Покраска фасадов, антикоррозийная обработка, ремонт штукатурки и мягкой кровли.', price: 'от 350 ₽/м²', x: 64.5, y: 41.5 },
+          { id: 'mount', slug: 'high-mounting', image: 'images/city/winter-mount.webp', title: 'Монтаж и такелаж', text: 'Монтаж вывесок, антенн и грозозащиты на любой высоте — от карниза до шпиля.', price: 'от 3 000 ₽/шт', x: 85, y: 13, left: true },
+          { id: 'nets', slug: 'bird-nets', image: 'images/city/winter-nets.webp', title: 'Сетки от птиц', text: 'Защитные сетки на балконах, чердаках и карнизах. Монтаж без лесов и техники.', price: 'от 400 ₽/пог.м', x: 77.5, y: 52, left: true }
+        ]
+      },
+      summer: {
+        lead: 'Летние работы на исторических фасадах и современной архитектуре Петербурга. Стекломой Лахта-центра и ремонт зданий — выберите объект.',
+        image: 'images/city/piter-summer.webp',
+        srcset: 'images/city/piter-summer-1024.webp 1024w, images/city/piter-summer.webp 1536w',
+        alt: 'Светлая летняя миниатюра центра Петербурга: стекломойщик на стеклянном Лахта-центре, установка кондиционера, штукатурка и покраска фасадов, монтаж водосточной трубы.',
+        initial: 'glass',
+        items: [
+          { id: 'glass', slug: 'klining', image: 'images/city/klining-lakhta.webp', title: 'Высотная мойка стекла', text: 'Мойка остекления на высотных зданиях. Альпинисты работают на верёвках со скребками и сгонами. Фото — пример задачи на стеклянном фасаде.', price: 'По смете', x: 84.5, y: 21, left: true },
+          { id: 'ac', slug: 'air-conditioners', image: 'images/city/conditioners.webp', title: 'Установка кондиционеров', text: 'Монтаж наружных блоков кондиционеров на фасадах с промышленным альпинизмом, без привлечения подъёмной техники.', price: 'По смете', x: 19.5, y: 29, left: false },
+          { id: 'pipe', slug: 'pipes', image: 'images/city/pipes.webp', title: 'Монтаж труб и водостоков', text: 'Установка и замена водосточных труб, креплений и фасадных коммуникаций на высоте.', price: 'По смете', x: 84, y: 52, left: false },
+          { id: 'plaster', slug: 'plastering', image: 'images/city/plaster.webp', title: 'Штукатурка фасадов', text: 'Восстановление штукатурного слоя и локальный ремонт фасада. На фото показан пример ремонта фасада.', price: 'от 350 ₽/м²', x: 40.5, y: 45, left: false },
+          { id: 'paint', slug: 'painting', image: 'images/city/painting.webp', title: 'Покраска фасадов', text: 'Окраска и обновление фасадов на высоте. На фото — пример покраски фасада.', price: 'от 350 ₽/м²', x: 64, y: 46, left: false }
+        ]
+      }
+    };
+
+    let season = 'winter';
+    let activeId = seasons[season].initial;
+    let imageRequest = 0;
+    let detailImageRequest = 0;
+
+    const renderItems = () => {
+      const current = seasons[season];
+      list.innerHTML = current.items.map((item, index) => `
+        <li><button class="city-item${item.id === activeId ? ' is-active' : ''}" type="button" data-part="${item.id}" aria-pressed="${item.id === activeId}">
+          <span class="ci-num">${String(index + 1).padStart(2, '0')}</span>
+          <span class="ci-title">${item.title}</span>
+          <svg class="ci-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7"/></svg>
+        </button></li>`).join('');
+
+      const hotspots = current.items.map((item, index) => `
+        <button class="hot${item.left ? ' hot--left' : ''}" type="button" data-part="${item.id}" style="--x:${item.x}%;--y:${item.y}%" aria-label="${item.title}" aria-pressed="${item.id === activeId}">
+          <span class="hot-num">${String(index + 1).padStart(2, '0')}</span><span class="hot-label">${item.title}</span>
+        </button>`).join('');
+      city.querySelector('.city-hotspots').innerHTML = hotspots;
+
+      list.querySelectorAll('.city-item').forEach((button) => {
+        button.addEventListener('click', () => setActive(button.dataset.part));
+      });
+      city.querySelectorAll('.hot').forEach((button) => {
+        button.addEventListener('click', () => setActive(button.dataset.part));
+        button.addEventListener('focus', () => setActive(button.dataset.part));
+      });
+
+      if (lead) lead.textContent = current.lead;
+      if (countOut) countOut.textContent = String(current.items.length).padStart(2, '0');
+      city.dataset.season = season;
+      if (image) {
+        const request = ++imageRequest;
+        image.alt = current.alt;
+        image.classList.add('is-changing');
+        const preload = new Image();
+        preload.src = current.image;
+        preload.onload = () => {
+          if (request !== imageRequest) return;
+          image.srcset = current.srcset;
+          image.src = current.image;
+          const finish = () => {
+            if (request === imageRequest) image.classList.remove('is-changing');
+          };
+          if (image.decode) image.decode().then(finish, finish);
+          else finish();
+        };
+        preload.onerror = () => {
+          if (request === imageRequest) image.classList.remove('is-changing');
+        };
+      }
+      setActive(activeId);
+    };
+
+    function setActive(id) {
+      const item = seasons[season].items.find((candidate) => candidate.id === id);
+      if (!item) return;
+      activeId = id;
+      city.dataset.active = id;
+      city.style.setProperty('--spot-x', `${item.x}%`);
+      city.style.setProperty('--spot-y', `${item.y}%`);
+
+      list.querySelectorAll('.city-item').forEach((button) => {
+        const active = button.dataset.part === id;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      city.querySelectorAll('.hot').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.part === id));
+      });
+
+      const index = seasons[season].items.indexOf(item) + 1;
+      if (numOut) numOut.textContent = String(index).padStart(2, '0');
+      if (titleOut) titleOut.textContent = item.title;
+      if (textOut) textOut.textContent = item.text;
+      if (priceOut) priceOut.textContent = item.price;
+      if (detailImage && item.image) {
+        const request = ++detailImageRequest;
+        detailImage.classList.add('is-changing');
+        const nextImage = new Image();
+        nextImage.onload = () => {
+          if (request !== detailImageRequest) return;
+          detailImage.src = item.image;
+          detailImage.alt = `${item.title}: альпинист в защитной экипировке выполняет высотные работы`;
+          detailImage.classList.remove('is-changing');
+        };
+        nextImage.onerror = () => {
+          if (request === detailImageRequest) detailImage.classList.remove('is-changing');
+        };
+        nextImage.src = item.image;
+      }
+      if (item.slug) {
+        const route = new URL(`${item.slug}/index.html`, window.location.href).href;
+        if (serviceLink) {
+          serviceLink.href = route;
+          serviceLink.setAttribute('aria-label', `Этапы и условия: ${item.title}`);
+        }
+        if (titleOut) titleOut.href = route;
+        if (detailImageLink) {
+          detailImageLink.href = route;
+          detailImageLink.setAttribute('aria-label', `Открыть страницу: ${item.title}`);
+        }
+      }
+      if (quoteLink && item.slug) quoteLink.href = `index.html?service=${encodeURIComponent(item.slug)}#contact`;
     }
-  }, { passive: true });
 
-  // При загрузке и изменении размера окна
-  updateHeader();
-  window.addEventListener('resize', updateHeader);
-})();
+    seasonButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = button.dataset.season;
+        if (!seasons[next] || next === season) return;
+        season = next;
+        activeId = seasons[season].initial;
+        seasonButtons.forEach((control) => {
+          const active = control.dataset.season === season;
+          control.classList.toggle('is-active', active);
+          control.setAttribute('aria-pressed', String(active));
+        });
+        renderItems();
+      });
+    });
 
-// ============================================
-// ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ
-// ============================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const href = this.getAttribute('href');
-    if (href === '#') return;
-    
-    const target = document.querySelector(href);
-    if (target) {
+    renderItems();
+  })();
+
+  // --- Мобильное меню ---
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+
+  if (navToggle && nav) {
+    const setMenu = (open) => {
+      nav.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    };
+
+    navToggle.addEventListener('click', () => {
+      setMenu(!nav.classList.contains('is-open'));
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+  }
+
+  // --- Предвыбор услуги по ссылке со страницы маршрута ---
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('service');
+    if (!requested) return;
+
+    const select = document.getElementById('service');
+    const message = document.getElementById('message');
+    if (select && Array.from(select.options).some((option) => option.value === requested)) {
+      select.value = requested;
+    }
+    if (message && !message.value) {
+      const title = select?.selectedOptions?.[0]?.textContent || '';
+      if (title) message.value = `Прошу рассчитать стоимость: ${title}.`;
+    }
+    const target = document.getElementById('contact');
+    if (target && window.location.hash === '#contact') {
+      window.requestAnimationFrame(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }));
+    }
+  })();
+
+  // --- Плавный скролл по якорям (с учётом фиксированной шапки) ---
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (!href || href === '#') return;
+
+      const target = document.querySelector(href);
+      if (!target) return;
+
       e.preventDefault();
       target.scrollIntoView({
-        behavior: 'smooth',
+        behavior: reduceMotion ? 'auto' : 'smooth',
         block: 'start'
       });
-    }
-  });
-});
-
-// ============================================
-// FAQ — АККОРДЕОН
-// ============================================
-document.querySelectorAll('.faq-question').forEach(button => {
-  button.addEventListener('click', () => {
-    const item = button.parentElement;
-    const isActive = item.classList.contains('active');
-    
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-    
-    if (!isActive) {
-      item.classList.add('active');
-    }
-  });
-});
-
-// ============================================
-// КАЛЬКУЛЯТОР
-// ============================================
-(function() {
-  const calcForm = document.querySelector('.calc-form');
-  if (!calcForm) return;
-
-  const typeSelect = calcForm.querySelector('select[name="type"]') || calcForm.querySelector('select');
-  const volumeInput = calcForm.querySelector('input[name="volume"]') || calcForm.querySelector('input[type="number"]');
-  const complexitySelect = calcForm.querySelector('select[name="complexity"]');
-  const urgencySelect = calcForm.querySelector('select[name="urgency"]');
-  const resultPrice = document.querySelector('.calc-result-price');
-
-  const prices = {
-    'snow': 150,
-    'icicles': 300,
-    'sealing': 450,
-    'roof': 600,
-    'painting': 350,
-    'signs': 3000,
-    'nets': 400
-  };
-
-  function calculate() {
-    if (!typeSelect || !volumeInput) return;
-
-    const type = typeSelect.value;
-    const volume = parseFloat(volumeInput.value) || 0;
-    const complexity = complexitySelect ? parseFloat(complexitySelect.value) : 1;
-    const urgency = urgencySelect ? parseFloat(urgencySelect.value) : 1;
-
-    const basePrice = prices[type] || 0;
-    const total = basePrice * volume * complexity * urgency;
-
-    if (resultPrice) {
-      resultPrice.textContent = Math.round(total).toLocaleString('ru-RU') + ' ₽';
-    }
-  }
-
-  if (typeSelect) typeSelect.addEventListener('change', calculate);
-  if (volumeInput) volumeInput.addEventListener('input', calculate);
-  if (complexitySelect) complexitySelect.addEventListener('change', calculate);
-  if (urgencySelect) urgencySelect.addEventListener('change', calculate);
-})();
-
-// ============================================
-// POP-UP (ЗИМНЯЯ АКЦИЯ)
-// ============================================
-(function() {
-  const popup = document.querySelector('.popup-overlay');
-  const closeBtn = document.querySelector('.popup-close');
-  
-  if (!popup) return;
-
-  setTimeout(() => {
-    popup.classList.add('active');
-  }, 3000);
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => {
-      popup.classList.remove('active');
+      if (history.replaceState) history.replaceState(null, '', href);
     });
-  }
-
-  popup.addEventListener('click', (e) => {
-    if (e.target === popup) {
-      popup.classList.remove('active');
-    }
   });
-})();
 
-// ============================================
-// ВАЛИДАЦИЯ СОГЛАСИЯ НА ОБРАБОТКУ ПД
-// ============================================
-(function() {
-  const form = document.querySelector('.contact-form');
-  if (!form) return;
+  // --- FAQ ---
+  document.querySelectorAll('.faq-question').forEach((button) => {
+    button.addEventListener('click', () => {
+      const item = button.closest('.faq-item');
+      const isActive = item.classList.contains('active');
 
-  form.addEventListener('submit', function(e) {
-    const consent = form.querySelector('input[name="consent"]');
-    const consentBlock = form.querySelector('.consent-block');
-
-    if (!consent.checked) {
-      e.preventDefault();
-      consentBlock.classList.add('error');
-      
-      // Убираем подсветку через 2 секунды
-      setTimeout(() => {
-        consentBlock.classList.remove('error');
-      }, 2000);
-      
-      // Прокрутка к чекбоксу
-      consentBlock.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'center' 
+      document.querySelectorAll('.faq-item').forEach((i) => {
+        i.classList.remove('active');
+        const q = i.querySelector('.faq-question');
+        if (q) q.setAttribute('aria-expanded', 'false');
       });
-      
-      return false;
-    }
+
+      if (!isActive) {
+        item.classList.add('active');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
 
-  // Убираем ошибку при клике на чекбокс
-  const consentCheckbox = document.querySelector('input[name="consent"]');
-  if (consentCheckbox) {
-    consentCheckbox.addEventListener('change', function() {
-      const block = this.closest('.consent-block');
-      if (block) block.classList.remove('error');
+  // --- Калькулятор ---
+  (function () {
+    const form = document.querySelector('.calc-form');
+    if (!form) return;
+
+    const typeField = document.getElementById('calcService');
+    const volumeField = document.getElementById('calcVolume');
+    const complexityField = document.getElementById('calcComplexity');
+    const urgencyField = document.getElementById('calcUrgency');
+
+    const priceOut = document.getElementById('calcPrice');
+    const baseOut = document.getElementById('breakBase');
+    const complexityOut = document.getElementById('breakComplexity');
+    const urgencyOut = document.getElementById('breakUrgency');
+
+    const money = (value) => Math.round(value).toLocaleString('ru-RU') + ' ₽';
+
+    function calculate() {
+      if (!typeField || !volumeField) return;
+
+      const basePrice = parseFloat(typeField.value) || 0;
+      const volume = parseFloat(volumeField.value) || 0;
+      const complexity = complexityField ? parseFloat(complexityField.value) || 1 : 1;
+      const urgency = urgencyField ? parseFloat(urgencyField.value) || 1 : 1;
+
+      if (baseOut) baseOut.textContent = volume > 0 ? money(basePrice * volume) : '—';
+      if (complexityOut) complexityOut.textContent = '×' + complexity;
+      if (urgencyOut) urgencyOut.textContent = '×' + urgency;
+
+      if (priceOut) {
+        priceOut.textContent = volume > 0
+          ? money(basePrice * volume * complexity * urgency)
+          : '—';
+      }
+    }
+
+    [typeField, volumeField, complexityField, urgencyField].forEach((field) => {
+      if (!field) return;
+      field.addEventListener('input', calculate);
+      field.addEventListener('change', calculate);
     });
-  }
+
+    calculate();
+  })();
+
+  // --- Попап: один раз за сессию, не поверх первого экрана ---
+  (function () {
+    const popup = document.getElementById('popup');
+    if (!popup) return;
+
+    const closeBtn = document.getElementById('popupClose');
+    const KEY = 'sever-alp-popup-shown';
+
+    const open = () => {
+      if (sessionStorage.getItem(KEY)) return;
+      popup.classList.add('active');
+      sessionStorage.setItem(KEY, '1');
+    };
+
+    const close = () => popup.classList.remove('active');
+
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    popup.querySelectorAll('[data-close-popup]').forEach((el) => {
+      el.addEventListener('click', close);
+    });
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popup.classList.contains('active')) close();
+    });
+
+    // Показываем, когда человек уже посмотрел страницу: после 45 сек
+    // или при попытке увести курсор за верх окна (exit intent)
+    const timer = setTimeout(open, 45000);
+    document.addEventListener('mouseout', (e) => {
+      if (e.clientY <= 0 && e.relatedTarget === null) {
+        clearTimeout(timer);
+        open();
+      }
+    });
+  })();
 })();
