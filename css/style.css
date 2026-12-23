@@ -683,6 +683,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .city[data-season="summer"][data-active="pipe"]    { --spot-x: 84%;   --spot-y: 52%; }
 .city[data-season="summer"][data-active="plaster"] { --spot-x: 40.5%; --spot-y: 45%; }
 .city[data-season="summer"][data-active="paint"]   { --spot-x: 64%;   --spot-y: 46%; }
+.city[data-season="special"][data-active="flowers"]   { --spot-x: 22%; --spot-y: 40%; }
+.city[data-season="special"][data-active="dedmoroz"]  { --spot-x: 44%; --spot-y: 28%; }
+.city[data-season="special"][data-active="gift"]      { --spot-x: 62%; --spot-y: 42%; }
+.city[data-season="special"][data-active="handyman"]  { --spot-x: 76%; --spot-y: 30%; }
+.city[data-season="special"][data-active="rescue"]    { --spot-x: 88%; --spot-y: 54%; }
 
 .city-hotspots { position: absolute; inset: 0; }
 

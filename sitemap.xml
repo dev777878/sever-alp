@@ -1,15 +1,100 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sever-alp.ru/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://sever-alp.ru/roof-cleaning/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://sever-alp.ru/sealing/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://sever-alp.ru/facade-repair/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://sever-alp.ru/klining/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://sever-alp.ru/painting/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://sever-alp.ru/plastering/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://sever-alp.ru/air-conditioners/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://sever-alp.ru/pipes/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://sever-alp.ru/high-mounting/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://sever-alp.ru/bird-nets/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://sever-alp.ru/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-</urlset>
+cd /home/senior/sever-alp
+
+git status --short          # должно быть: M css/style.css, M index.html, M js/main.js
+
+git add css/style.css index.html js/main.js
+git commit -m "Кнопка «Этапы и виды работ» в карточке выбранной работы"
+git push origin design-chatbox
+Если нужна отдельная ветка под этот шаг:
+
+git checkout -b feature/service-button
+git add css/style.css index.html js/main.js
+git commit -m "Кнопка «Этапы и виды работ» в карточке выбранной работы"
+git push -u origin feature/service-button
+Напоминание перед выкладкой: токен бота, присланный в чат, перевыпустите через @BotFather → /revoke, а api/lead.php заработает на VPS только после установки PHP и задания TELEGRAM_BOT_TOKEN в окружении.
+
+OpenAI (gpt-6.3-astra)
+
+· 6285315 tokens
+
+· 5927360 cached
+
+Я хочу чтобы к кнопкам "Зима" , "Лето" ты добавил кнопку "Особое", при нажатии на неё внизу должны появиться услуги "Доставка цветов в окно", "Дед мороз / Снегурочка в окно", "Подарок в окно", "Муж на час в окно", "Спасение / ЧС". Сгененрируй фото в стиле Петербурга на котором можно будет отметить все перечисленные виды работ, механика действия и перехода на карточку - аналогично уже имеющимся реализациям
+
+
+Сделал сезон «Особое», но с одним честным ограничением: сгенерировать картинки не удалось — квота на изображения в Chatbox исчерпана (5 из 5), генерация вернула token_quota_exhausted. Чтобы блок не выглядел сломанным, я поставил временные заглушки с подписями — их нужно будет заменить на настоящие рендеры.
+
+Что готово и работает
+Кнопка «Особое» рядом с «Зима» и «Лето». При нажатии:
+
+меняется общая миниатюра и подводка («Нестандартные задачи на высоте: доставка цветов и подарков в окно…»);
+в списке появляются 5 услуг: «Доставка цветов в окно», «Дед Мороз и Снегурочка в окно», «Подарок в окно», «Муж на час в окно», «Спасение / ЧС»;
+на миниатюре 5 точек, при выборе меняются фото, описание, цена, подсветка зоны и ссылка;
+кнопка «Этапы и виды работ» ведёт на страницу услуги: flowers-to-window/, ded-moroz/, gift-to-window/, handyman/, rescue/.
+Пять новых страниц услуг собраны тем же генератором: фото-пример, цена, «Задача», «Порядок выполнения» из 4 этапов, «Что подготовить», результат, смежные услуги. Добавлены в выпадающий список формы заявки и в sitemap.xml. Всего теперь 15 маршрутов, все ссылки живые — проверил.
+
+Проверено в браузере: переключение зима → особое → выбор «Дед Мороз» → возврат на зиму корректно обновляет список, точки, фото, цену и ссылку.
+
+Что нужно заменить (картинки)
+Сейчас вместо рендеров стоят текстовые заглушки. Когда появится квота (или сгенерируете в другом аккаунте/модели), положите файлы с теми же именами в images/city/:
+
+Файл	Что на нём	Размер
+special-yard.webp и special-yard-1024.webp	общая миниатюра: зимний праздничный Петербург, 5 сцен у окон	1536×1024 и 1024×683
+special-flowers.webp	альпинист поднимает букет к окну	вертикальный ~640×900
+special-dedmoroz.webp	Дед Мороз и Снегурочка на верёвках у окна	вертикальный
+special-gift.webp	подарок в окно	вертикальный
+special-handyman.webp	мастер ремонтирует окно снаружи	вертикальный
+special-rescue.webp	спасатель у окна	вертикальный
+После замены общая миниатюра получит координаты точек x/y из js/main.js (22/40, 44/28, 62/42, 76/30, 88/54) — их стоит сверить по новому изображению. Напишите, когда картинки будут, — проверю и подгоню.
+
+Команды для пуша
+Не закоммичены: 5 изменённых файлов и 5 новых папок + 7 картинок.
+
+cd /home/senior/sever-alp
+
+git status --short          # 17 строк, как выше
+
+git add css/style.css index.html js/main.js service-data.json sitemap.xml \
+        flowers-to-window ded-moroz gift-to-window handyman rescue \
+        images/city/special-*.webp
+
+git commit -m "Сезон «Особое»: доставка в окно, Дед Мороз, подарки, муж на час, спасение"
+git push origin design-chatbox
+Если хотите отдельной веткой:
+
+git checkout -b feature/special-season
+git add css/style.css index.html js/main.js service-data.json sitemap.xml \
+        flowers-to-window ded-moroz gift-to-window handyman rescue \
+        images/city/special-*.webp
+git commit -m "Сезон «Особое»: пять новых услуг"
+git push -u origin feature/special-season
+Перед выкладкой на VPS напомню: api/lead.php заработает только с PHP и токеном в окружении, а присланный ранее токен бота нужно перевыпустить (@BotFather → /revoke).
+
+OpenAI (gpt-6.3-astra)
+
+· 22504238 tokens
+
+· 21470848 cached
+
+Не удалось создать изображение
+
+· Ожидание: 2.9s
+
+Подтвердилось: генерация изображений для «Особого» сезона не прошла — исчерпана квота на модель. Проверю, когда она сбрасывается, чтобы сказать, когда повторить.
+
+
+Выполнить команду
+
+cd ~/.config/xyz.chatboxapp.app/Cache/Cache_Data && str…
+
+
+
+Генерация изображений для «Особого» так и не состоялась — Chatbox вернул ошибку token_quota_exhausted. Лимит на картинки: использовано 5 из 5, остаток 0. Квота обновится 25 декабря 00:00 по UTC+8, то есть 24 декабря в 19:00 по Москве.
+
+Что это значит для проекта:
+
+Код сезона «Особое» уже готов и работает: кнопка, список из пяти услуг, точки на миниатюре, переходы на страницы flowers-to-window/, ded-moroz/, gift-to-window/, handyman/, rescue/, форма и sitemap.
+Вместо рендеров сейчас стоят временные заглушки с подписями — их и нужно заменить.
+После сброса квоты (или если сгенерируете в другом месте) положите файлы с теми же именами в images/city/: special-yard.webp и special-yard-1024.webp (1536×1024 и 1024×683), плюс вертикальные special-flowers.webp, special-dedmoroz.webp, special-gift.webp, special-handyman.webp, special-rescue.webp.
+Когда картинки будут на месте — напишите, сверю координаты точек на общей миниатюре и поправлю при необходимости.
+Сейчас ничего дополнительно делать не нужно: изменения в рабочей копии не закоммичены, команды для пуша я дал в прошлом сообщении.
