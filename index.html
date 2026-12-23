@@ -562,47 +562,59 @@
           </div>
 
           <div class="contact-form-wrapper">
-            <form id="contactForm" class="contact-form">
-              <h3>Оставить заявку на расчёт сметы</h3>
-              <div class="field">
-                <label for="name">Ваше имя *</label>
-                <input type="text" id="name" name="name" required>
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="cf-head">
+                <h3>Оставить заявку на расчёт сметы</h3>
+                <p>Ответим в течение 30 минут. Выезд инженера по Санкт-Петербургу — бесплатно.</p>
               </div>
+
+              <div class="field">
+                <label for="name">Имя <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="nameError">
+                <p class="field-error" id="nameError" role="alert"></p>
+              </div>
+
               <div class="field-row">
                 <div class="field">
-                  <label for="phone">Телефон *</label>
-                  <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+                  <label for="phone">Телефон <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" aria-describedby="phoneError">
+                  <p class="field-error" id="phoneError" role="alert"></p>
                 </div>
                 <div class="field">
                   <label for="company">Организация</label>
-                  <input type="text" id="company" name="company" placeholder="ТСЖ «Невское»">
+                  <input type="text" id="company" name="company" autocomplete="organization" placeholder="ТСЖ «Невское»">
                 </div>
               </div>
+
               <div class="field">
                 <label for="address">Адрес объекта</label>
-                <input type="text" id="address" name="address" placeholder="Санкт-Петербург, ул. ...">
+                <input type="text" id="address" name="address" placeholder="Санкт-Петербург, ул. …">
               </div>
+
               <div class="field">
                 <label for="service">Тип работ</label>
-                <select id="service" name="service">
-                  <option value="">Выберите тип работ</option>
-                  <option value="roof-cleaning">Очистка кровли от снега</option>
-                  <option value="roof-ice">Удаление сосулек и наледи</option>
-                  <option value="sealing">Герметизация швов</option>
-                  <option value="facade-repair">Ремонт фасада и кровли</option>
-                  <option value="painting">Покраска фасада</option>
-                  <option value="klining">Высотная мойка окон и фасадов</option>
-                  <option value="air-conditioners">Установка кондиционеров</option>
-                  <option value="pipes">Монтаж труб и водостоков</option>
-                  <option value="plastering">Штукатурка фасада</option>
-                  <option value="high-mounting">Монтажные работы</option>
-                  <option value="bird-nets">Сетки от птиц</option>
-                  <option value="other">Другое</option>
-                </select>
+                <div class="select-wrap">
+                  <select id="service" name="service">
+                    <option value="">Выберите тип работ</option>
+                    <option value="roof-cleaning">Очистка кровли от снега</option>
+                    <option value="roof-ice">Удаление сосулек и наледи</option>
+                    <option value="sealing">Герметизация швов</option>
+                    <option value="facade-repair">Ремонт фасада и кровли</option>
+                    <option value="painting">Покраска фасада</option>
+                    <option value="klining">Высотная мойка окон и фасадов</option>
+                    <option value="air-conditioners">Установка кондиционеров</option>
+                    <option value="pipes">Монтаж труб и водостоков</option>
+                    <option value="plastering">Штукатурка фасада</option>
+                    <option value="high-mounting">Монтажные работы</option>
+                    <option value="bird-nets">Сетки от птиц</option>
+                    <option value="other">Другое</option>
+                  </select>
+                </div>
               </div>
+
               <div class="field">
                 <label for="message">Краткое описание задачи</label>
-                <textarea id="message" name="message" rows="3" placeholder="Опишите проблему или задачу..."></textarea>
+                <textarea id="message" name="message" rows="3" placeholder="Что нужно сделать и в какие сроки"></textarea>
               </div>
 
               <!-- Ловушка для ботов: люди этого поля не видят -->
@@ -613,16 +625,20 @@
 
               <div class="consent-block">
                 <label class="consent-label">
-                  <input type="checkbox" name="consent" required class="consent-checkbox">
+                  <input type="checkbox" name="consent" class="consent-checkbox" aria-describedby="consentError">
                   <span class="consent-text">
-                    Отправляя заявку, вы соглашаетесь с
-                    <a href="privacy.html" class="consent-link">политикой обработки персональных данных</a>
+                    Согласен на <a href="privacy.html" class="consent-link">обработку персональных данных</a>
                   </span>
                 </label>
+                <p class="field-error" id="consentError" role="alert"></p>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
-              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+              <button type="submit" class="btn btn-primary btn-full cf-submit">
+                <span class="cf-submit-text">Отправить заявку</span>
+                <span class="cf-spinner" aria-hidden="true"></span>
+              </button>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>

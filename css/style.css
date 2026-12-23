@@ -1130,34 +1130,142 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .contact-row a:hover { color: var(--flare); border-color: var(--flare); }
 
 .contact-form-wrapper {
+  position: relative;
+  container-type: inline-size;
   background: #fff;
   border: 1px solid var(--line);
-  padding: 36px;
-  box-shadow: var(--shadow);
+  border-top: 3px solid var(--ink);
+  padding: 32px;
+  box-shadow: 0 18px 44px rgba(11, 31, 47, 0.09);
 }
-.contact-form h3 { font-size: 21px; font-weight: 700; margin-bottom: 22px; }
-.contact-form .field { margin-bottom: 16px; }
-.contact-form .field-row { margin-bottom: 16px; }
-.contact-form .field-row .field { margin-bottom: 0; }
-.contact-form .field label { color: var(--ink); font-size: 13.5px; }
+
+.cf-head { margin-bottom: 26px; }
+.cf-head h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.cf-head p { font-size: 13.5px; line-height: 1.5; color: var(--muted); max-width: 40ch; }
+
+/* --- поля --- */
+.contact-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.contact-form .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-form .field-row .field { margin-bottom: 18px; }
+
+.contact-form label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.req { color: var(--flare); margin-left: 2px; }
+
 .contact-form .field input,
 .contact-form .field select,
 .contact-form .field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 14px;
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
-  color: var(--ink);
+  border-radius: var(--radius);
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  appearance: none;
+  -webkit-appearance: none;
 }
+.contact-form .field textarea { min-height: 104px; resize: vertical; }
 .contact-form .field input::placeholder,
 .contact-form .field textarea::placeholder { color: #9AA6AF; }
+
+.contact-form .field input:hover,
+.contact-form .field select:hover,
+.contact-form .field textarea:hover { border-color: #C9C0AF; }
+
 .contact-form .field input:focus,
 .contact-form .field select:focus,
 .contact-form .field textarea:focus {
-  border-color: var(--ink);
+  outline: none;
   background: #fff;
+  border-color: var(--flare);
+  box-shadow: 0 0 0 3px rgba(199, 74, 20, 0.13);
 }
-.contact-form .field select option { background: #fff; color: var(--ink); }
-.contact-form textarea { resize: vertical; min-height: 92px; }
 
+.select-wrap { position: relative; }
+.select-wrap select { padding-right: 42px; cursor: pointer; }
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -5px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+  pointer-events: none;
+  transition: border-color .18s ease;
+}
+.select-wrap:focus-within::after { border-color: var(--flare); }
+.contact-form .field select option { color: var(--ink); background: #fff; }
+
+/* --- ошибки полей --- */
+.field-error {
+  display: none;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #A93226;
+}
+.field-error::before {
+  content: '!';
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba(192, 57, 43, 0.12);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 15px;
+  text-align: center;
+}
+.field.is-invalid .field-error,
+.consent-block.is-invalid .field-error {
+  display: flex;
+  animation: fieldErrorIn .22s cubic-bezier(.2, .7, .2, 1) both;
+}
+.field.is-invalid input,
+.field.is-invalid select,
+.field.is-invalid textarea {
+  border-color: #C0392B;
+  background: #FEF7F6;
+}
+.field.is-invalid input:focus,
+.field.is-invalid select:focus,
+.field.is-invalid textarea:focus {
+  border-color: #C0392B;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.13);
+}
+@keyframes fieldErrorIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ловушка для ботов */
 .hp-field {
   position: absolute;
   left: -9999px;
@@ -1168,36 +1276,138 @@ button, input, select, textarea { font: inherit; color: inherit; }
   pointer-events: none;
 }
 
-.consent-block { margin: 18px 0 22px; }
+/* --- согласие --- */
+.consent-block { margin: 4px 0 22px; }
 .consent-label {
   display: flex;
   align-items: flex-start;
   gap: 11px;
   cursor: pointer;
   font-size: 13px;
-  color: var(--muted);
   line-height: 1.5;
+  color: var(--muted);
 }
 .consent-checkbox {
-  width: 17px;
-  height: 17px;
-  margin-top: 2px;
-  flex-shrink: 0;
-  accent-color: var(--flare);
-  cursor: pointer;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
+.consent-label .consent-text { position: relative; padding-left: 29px; display: block; }
+.consent-label .consent-text::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #C4BEB1;
+  border-radius: 2px;
+  background: #fff;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.consent-label .consent-text::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 4px;
+  width: 5px;
+  height: 9px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(42deg) scale(0.3);
+  opacity: 0;
+  transition: opacity .14s ease, transform .16s cubic-bezier(.2, .7, .2, 1);
+}
+.consent-checkbox:checked + .consent-text::before {
+  background: var(--flare);
+  border-color: var(--flare);
+}
+.consent-checkbox:checked + .consent-text::after { opacity: 1; transform: rotate(42deg) scale(1); }
+.consent-checkbox:focus-visible + .consent-text::before {
+  box-shadow: 0 0 0 3px rgba(199, 74, 20, 0.16);
+  border-color: var(--flare);
+}
+.consent-block.is-invalid .consent-text::before { border-color: #C0392B; background: #FEF7F6; }
+.consent-block.is-invalid .consent-label { color: #8B2E23; }
 .consent-link { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .consent-link:hover { color: var(--flare); }
-.consent-block.error { outline: 1px solid #C0392B; outline-offset: 6px; background: rgba(192, 57, 43, 0.06); }
 
-.form-status {
-  min-height: 20px;
-  margin-top: 12px;
-  font-size: 14px;
-  text-align: center;
+/* --- кнопка отправки --- */
+.cf-submit { position: relative; padding: 15px 24px; font-size: 16px; }
+.cf-spinner {
+  display: none;
+  width: 15px;
+  height: 15px;
+  margin-left: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: cfSpin .7s linear infinite;
 }
-.form-status.is-ok { color: #1E6B43; }
-.form-status.is-error { color: #C0392B; }
+.cf-submit.is-loading { pointer-events: none; opacity: .8; }
+.cf-submit.is-loading .cf-spinner { display: inline-block; }
+@keyframes cfSpin { to { transform: rotate(360deg); } }
+
+/* --- статус отправки --- */
+.form-status {
+  display: none;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 13px 15px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  border: 1px solid transparent;
+  border-left-width: 3px;
+  border-radius: var(--radius);
+  animation: statusIn .26s cubic-bezier(.2, .7, .2, 1) both;
+}
+.form-status.is-ok,
+.form-status.is-error { display: flex; }
+.form-status .status-mark {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.form-status .status-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.form-status.is-ok {
+  background: #F1F7F3;
+  border-color: #D5E6DB;
+  border-left-color: #1E6B43;
+  color: #1B5B3A;
+}
+.form-status.is-ok .status-mark { background: #1E6B43; }
+.form-status.is-error {
+  background: #FDF4F3;
+  border-color: #F0D8D4;
+  border-left-color: #C0392B;
+  color: #A93226;
+}
+.form-status.is-error .status-mark { background: #C0392B; }
+@keyframes statusIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@container (max-width: 400px) {
+  .contact-form .field-row { grid-template-columns: 1fr; }
+}
 
 /* ============================================================
    ФУТЕР
