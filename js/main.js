@@ -74,6 +74,7 @@
     const titleOut = document.getElementById('cityTitle');
     const textOut = document.getElementById('cityText');
     const priceOut = document.getElementById('cityPrice');
+    const captionOut = document.getElementById('cityCaption');
     const detailImage = document.getElementById('cityDetailImage');
     const detailImageLink = document.getElementById('cityServiceImageLink');
     const serviceLink = document.getElementById('cityServiceLink');
@@ -133,14 +134,14 @@
       const current = seasons[season];
       list.innerHTML = current.items.map((item, index) => `
         <li><button class="city-item${item.id === activeId ? ' is-active' : ''}" type="button" data-part="${item.id}" aria-pressed="${item.id === activeId}">
-          <span class="ci-num">${String(index + 1).padStart(2, '0')}</span>
+          <span class="ci-num">${index + 1}</span>
           <span class="ci-title">${item.title}</span>
           <svg class="ci-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7"/></svg>
         </button></li>`).join('');
 
       const hotspots = current.items.map((item, index) => `
-        <button class="hot${item.left ? ' hot--left' : ''}" type="button" data-part="${item.id}" style="--x:${item.x}%;--y:${item.y}%" aria-label="${item.title}" aria-pressed="${item.id === activeId}">
-          <span class="hot-num">${String(index + 1).padStart(2, '0')}</span><span class="hot-label">${item.title}</span>
+        <button class="hot" type="button" data-part="${item.id}" style="--x:${item.x}%;--y:${item.y}%" aria-label="${item.title}" aria-pressed="${item.id === activeId}">
+          <span class="hot-num">${index + 1}</span>
         </button>`).join('');
       city.querySelector('.city-hotspots').innerHTML = hotspots;
 
@@ -153,7 +154,7 @@
       });
 
       if (lead) lead.textContent = current.lead;
-      if (countOut) countOut.textContent = String(current.items.length).padStart(2, '0');
+      if (countOut) countOut.textContent = String(current.items.length);
       city.dataset.season = season;
       if (image) {
         const request = ++imageRequest;
@@ -196,10 +197,13 @@
       });
 
       const index = seasons[season].items.indexOf(item) + 1;
-      if (numOut) numOut.textContent = String(index).padStart(2, '0');
+      if (numOut) numOut.textContent = String(index);
       if (titleOut) titleOut.textContent = item.title;
       if (textOut) textOut.textContent = item.text;
       if (priceOut) priceOut.textContent = item.price;
+      if (captionOut) {
+        captionOut.innerHTML = `<b>${index}</b> ${item.title}`;
+      }
       if (detailImage && item.image) {
         const request = ++detailImageRequest;
         detailImage.classList.add('is-changing');
