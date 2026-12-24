@@ -98,6 +98,81 @@ if (contactForm) {
 
   if (consent) consent.addEventListener('change', clearConsentError);
 
+  // --- Маска телефона: +7 (999) 123-45-67 ---
+  (function () {
+    const phone = fields.phone;
+    if (!phone) return;
+
+    const MAX_DIGITS = 10;
+
+    // Оставляем только национальный номер: без +7 и без ведущей 8
+    const nationalDigits = (raw) => {
+      let digits = String(raw).replace(/\D/g, '');
+      if (digits.startsWith('8')) digits = digits.slice(1);
+      else if (digits.startsWith('7')) digits = digits.slice(1);
+      return digits.slice(0, MAX_DIGITS);
+    };
+
+    const format = (digits) => {
+      if (!digits.length) return '';
+      let out = '+7 (' + digits.slice(0, 3);
+      if (digits.length >= 3) out += ')';
+      if (digits.length > 3) out += ' ' + digits.slice(3, 6);
+      if (digits.length > 6) out += '-' + digits.slice(6, 8);
+      if (digits.length > 8) out += '-' + digits.slice(8, 10);
+      return out;
+    };
+
+    // Позиция сразу после N-й цифры строки
+    const caretAfterDigits = (value, count) => {
+      if (count <= 0) return 0;
+      let seen = 0;
+      for (let i = 0; i < value.length; i++) {
+        if (/\d/.test(value[i])) {
+          seen += 1;
+          if (seen === count) return i + 1;
+        }
+      }
+      return value.length;
+    };
+
+    phone.addEventListener('input', () => {
+      const before = phone.value;
+      const caret = phone.selectionStart ?? before.length;
+      const nationalBefore = nationalDigits(before.slice(0, caret)).length;
+      const next = format(nationalDigits(before));
+
+      phone.value = next;
+
+      if (!next) {
+        phone.setSelectionRange(0, 0);
+        return;
+      }
+
+      // +1 — цифра кода страны в начале строки
+      const totalDigits = next.replace(/\D/g, '').length;
+      const pos = caretAfterDigits(next, Math.min(nationalBefore + 1, totalDigits));
+      phone.setSelectionRange(pos, pos);
+    });
+
+    phone.addEventListener('focus', () => {
+      if (!phone.value) {
+        phone.value = '+7 (';
+        phone.setSelectionRange(phone.value.length, phone.value.length);
+      }
+    });
+
+    phone.addEventListener('blur', () => {
+      if (!nationalDigits(phone.value).length) phone.value = '';
+    });
+
+    // Не пропускаем буквы, но не мешаем сочетаниям клавиш и вставке
+    phone.addEventListener('keypress', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!/\d/.test(e.key)) e.preventDefault();
+    });
+  })();
+
   const validate = () => {
     let firstInvalid = null;
 
@@ -107,9 +182,9 @@ if (contactForm) {
       firstInvalid = firstInvalid || fields.name;
     }
 
-    const digits = fields.phone.value.replace(/\D/g, '');
-    if (digits.length < 10) {
-      showFieldError(fields.phone, 'Укажите телефон полностью — 10 цифр');
+    const national = fields.phone.value.replace(/\D/g, '').replace(/^[78]/, '');
+    if (national.length < 10) {
+      showFieldError(fields.phone, 'Введите номер полностью: +7 (999) 123-45-67');
       firstInvalid = firstInvalid || fields.phone;
     }
 
@@ -169,7 +244,11 @@ if (contactForm) {
         setStatus('error', 'Проверьте имя и телефон — сервер не принял заявку. Исправьте и отправьте ещё раз.');
         return;
       }
-      if (!response.ok) throw new Error('HTTP ' + response.status);
+      if (!response.ok) {
+        const failure = new Error('HTTP ' + response.status);
+        failure.status = response.status;
+        throw failure;
+      }
 
       contactForm.reset();
       Object.values(fields).forEach(clearFieldError);
@@ -177,7 +256,15 @@ if (contactForm) {
       setStatus('ok', 'Заявка отправлена. Свяжемся в течение 30 минут.');
     } catch (error) {
       console.error('Ошибка отправки заявки:', error);
-      setStatus('error', 'Не удалось отправить заявку. Позвоните:', { href: 'tel:+79522217878', label: '+7 (952) 221-78-78' });
+      const status = error && error.status;
+      const tel = { href: 'tel:+79522217878', label: '+7 (952) 221-78-78' };
+
+      // 404/405 или сетевая ошибка — приём заявок на сервере не работает
+      if (status === 404 || status === 405 || !status) {
+        setStatus('error', 'Сервис приёма заявок недоступен. Позвоните:', tel);
+      } else {
+        setStatus('error', 'Не удалось отправить заявку. Позвоните:', tel);
+      }
     } finally {
       if (submitBtn) {
         submitBtn.classList.remove('is-loading');

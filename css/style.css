@@ -1136,6 +1136,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   transition: border-color .15s ease, color .15s ease;
 }
 .contact-row a:hover { color: var(--flare); border-color: var(--flare); }
+.contact-row a[href^="tel:"] { white-space: nowrap; }
+.contact-row a[href^="mailto:"] { overflow-wrap: anywhere; }
 
 .contact-form-wrapper {
   position: relative;
