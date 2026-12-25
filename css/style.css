@@ -673,8 +673,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .city-img, .city:hover .city-img { transform: none; }
   .hero-media { transform: none !important; }
 }
-.city[data-season="winter"][data-active="roof"]   { --spot-x: 20%;   --spot-y: 30.5%; }
-.city[data-season="winter"][data-active="seams"]  { --spot-x: 44.3%; --spot-y: 21.5%; }
+.city[data-season="winter"][data-active="roof"]    { --spot-x: 20%;   --spot-y: 30.5%; }
+.city[data-season="winter"][data-active="garland"] { --spot-x: 35%;   --spot-y: 49%; }
 .city[data-season="winter"][data-active="facade"] { --spot-x: 64.5%; --spot-y: 41.5%; }
 .city[data-season="winter"][data-active="mount"]  { --spot-x: 85%;   --spot-y: 13%; }
 .city[data-season="winter"][data-active="nets"]   { --spot-x: 77.5%; --spot-y: 52%; }
@@ -683,6 +683,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .city[data-season="summer"][data-active="pipe"]    { --spot-x: 84%;   --spot-y: 52%; }
 .city[data-season="summer"][data-active="plaster"] { --spot-x: 40.5%; --spot-y: 45%; }
 .city[data-season="summer"][data-active="paint"]   { --spot-x: 64%;   --spot-y: 46%; }
+.city[data-season="summer"][data-active="seams"]   { --spot-x: 34%;   --spot-y: 32%; }
+.city[data-season="summer"][data-active="banners"] { --spot-x: 52%;   --spot-y: 37%; }
+.city[data-season="summer"][data-active="lifting"] { --spot-x: 25%;   --spot-y: 41%; }
 .city[data-season="special"][data-active="flowers"]   { --spot-x: 22%; --spot-y: 40%; }
 .city[data-season="special"][data-active="dedmoroz"]  { --spot-x: 44%; --spot-y: 28%; }
 .city[data-season="special"][data-active="gift"]      { --spot-x: 62%; --spot-y: 42%; }
@@ -793,7 +796,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .city-detail-image.is-changing { opacity: .35; }
 .city-detail-copy { min-width: 0; }
-.city-detail-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.city-detail-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; padding-right: 8px; }
 .city-detail-actions .btn { white-space: nowrap; padding-left: 18px; padding-right: 18px; }
 .city-service-title { color: inherit; text-decoration: none; text-underline-offset: 4px; }
 .city-service-title:hover { text-decoration: underline; text-decoration-color: var(--flare); }
@@ -818,6 +821,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .city-detail h3 { font-size: 22px; line-height: 1.25; font-weight: 700; margin-bottom: 8px; }
 .city-detail-copy > p:not(.city-detail-meta) { font-size: 15.5px; color: var(--muted); max-width: 56ch; }
+
+@media (max-width: 1200px) {
+  .city-detail { grid-template-columns: 180px minmax(0, 1fr); }
+  .city-detail-actions { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+}
 
 @media (max-width: 820px) {
   .season-switch { margin-top: 18px; }
