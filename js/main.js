@@ -88,11 +88,11 @@
         alt: 'Зимний миниатюрный двор в центре Петербурга: хрущёвки с сосульками, альпинист на панельных швах, доходный дом с аркой и сетка на балконе; вдали купол и шпиль.',
         initial: 'roof',
         items: [
-          { id: 'roof', slug: 'roof-cleaning', image: 'images/city/winter-roof.webp', title: 'Кровли и наледь', text: 'Очистка кровель от снега и наледи, удаление сосулек, аварийное вскрытие. Выезд в день обращения.', price: 'от 150 ₽/м²', x: 20, y: 30.5 },
-          { id: 'garland', slug: 'garlands', image: 'images/city/winter-garland.webp', title: 'Монтаж гирлянд и украшений', text: 'Новогодняя гирлянда на карнизе, балконах и фасаде: монтаж перед праздниками и демонтаж после. Работаем на верёвках, без лесов и автовышки.', price: 'По смете', x: 35, y: 49, left: false },
-          { id: 'facade', slug: 'facade-repair', image: 'images/city/winter-facade.webp', title: 'Фасады и ремонт', text: 'Покраска фасадов, антикоррозийная обработка, ремонт штукатурки и мягкой кровли.', price: 'от 350 ₽/м²', x: 64.5, y: 41.5 },
-          { id: 'mount', slug: 'high-mounting', image: 'images/city/winter-mount.webp', title: 'Монтаж и такелаж', text: 'Монтаж вывесок, антенн и грозозащиты на любой высоте — от карниза до шпиля.', price: 'от 3 000 ₽/шт', x: 85, y: 13, left: true },
-          { id: 'nets', slug: 'bird-nets', image: 'images/city/winter-nets.webp', title: 'Сетки от птиц', text: 'Защитные сетки на балконах, чердаках и карнизах. Монтаж без лесов и техники.', price: 'от 400 ₽/пог.м', x: 77.5, y: 52, left: true }
+          { id: 'roof', slug: 'roof-cleaning', image: 'images/city/winter-roof.webp', title: 'Кровли и наледь', text: 'Очистка кровель от снега и наледи, удаление сосулек, аварийное вскрытие. Выезд в день обращения.', price: 'от 150 ₽/м²', x: 14.5, y: 35.3, w: 4.6, h: 10.0 },
+          { id: 'garland', slug: 'garlands', image: 'images/city/winter-garland.webp', title: 'Монтаж гирлянд и украшений', text: 'Новогодняя гирлянда на карнизе, балконах и фасаде: монтаж перед праздниками и демонтаж после. Работаем на верёвках, без лесов и автовышки.', price: 'По смете', x: 39.7, y: 51.3, w: 3.6, h: 9.6, left: false },
+          { id: 'facade', slug: 'facade-repair', image: 'images/city/winter-facade.webp', title: 'Фасады и ремонт', text: 'Покраска фасадов, антикоррозийная обработка, ремонт штукатурки и мягкой кровли.', price: 'от 350 ₽/м²', x: 10.7, y: 44.2, w: 3.2, h: 8.4 },
+          { id: 'mount', slug: 'high-mounting', image: 'images/city/winter-mount.webp', title: 'Монтаж и такелаж', text: 'Монтаж вывесок, антенн и грозозащиты на любой высоте — от карниза до шпиля.', price: 'от 3 000 ₽/шт', x: 42.9, y: 23.7, w: 3.2, h: 8.2, left: true },
+          { id: 'nets', slug: 'bird-nets', image: 'images/city/winter-nets.webp', title: 'Сетки от птиц', text: 'Защитные сетки на балконах, чердаках и карнизах. Монтаж без лесов и техники.', price: 'от 400 ₽/пог.м', x: 86.7, y: 45.2, w: 3.2, h: 8.2, left: true }
         ]
       },
       summer: {
@@ -102,14 +102,14 @@
         alt: 'Светлая летняя миниатюра центра Петербурга: стекломойщик на стеклянном Лахта-центре, установка кондиционера, штукатурка и покраска фасадов, монтаж водосточной трубы.',
         initial: 'glass',
         items: [
-          { id: 'glass', slug: 'klining', image: 'images/city/klining-lakhta.webp', title: 'Высотная мойка стекла', text: 'Мойка остекления на высотных зданиях. Альпинисты работают на верёвках со скребками и сгонами. Фото — пример задачи на стеклянном фасаде.', price: 'По смете', x: 84.5, y: 21, left: true },
-          { id: 'ac', slug: 'air-conditioners', image: 'images/city/conditioners.webp', title: 'Установка кондиционеров', text: 'Монтаж наружных блоков кондиционеров на фасадах с промышленным альпинизмом, без привлечения подъёмной техники.', price: 'По смете', x: 19.5, y: 29, left: false },
-          { id: 'pipe', slug: 'pipes', image: 'images/city/pipes.webp', title: 'Монтаж труб и водостоков', text: 'Установка и замена водосточных труб, креплений и фасадных коммуникаций на высоте.', price: 'По смете', x: 84, y: 52, left: false },
-          { id: 'plaster', slug: 'plastering', image: 'images/city/plaster.webp', title: 'Штукатурка фасадов', text: 'Восстановление штукатурного слоя и локальный ремонт фасада. На фото показан пример ремонта фасада.', price: 'от 350 ₽/м²', x: 40.5, y: 45, left: false },
-          { id: 'paint', slug: 'painting', image: 'images/city/painting.webp', title: 'Покраска фасадов', text: 'Окраска и обновление фасадов на высоте. На фото — пример покраски фасада.', price: 'от 350 ₽/м²', x: 64, y: 46, left: false },
-          { id: 'seams', slug: 'sealing', image: 'images/city/winter-seams.webp', title: 'Межпанельные швы', text: 'Герметизация и ремонт стыков панельных домов, утепление швов. Гарантия до 36 месяцев.', price: 'от 450 ₽/пог.м', x: 34, y: 32, left: false },
-          { id: 'banners', slug: 'banners', image: 'images/city/banners.webp', title: 'Баннеры и наружная реклама', text: 'Монтаж и демонтаж баннеров, вывесок и наружной рекламы на фасадах. Крепим на надёжные узлы, работаем без лесов.', price: 'По смете', x: 52, y: 37, left: false },
-          { id: 'lifting', slug: 'lifting', image: 'images/city/lifting.webp', title: 'Подъём грузов', text: 'Поднимаем строительные материалы, мебель и оборудование на этаж через окно или балкон. Такелаж на верёвках, без подъёмника.', price: 'По смете', x: 25, y: 41, left: false }
+          { id: 'glass', slug: 'klining', image: 'images/city/klining-lakhta.webp', title: 'Высотная мойка стекла', text: 'Мойка остекления на высотных зданиях. Альпинисты работают на верёвках со скребками и сгонами. Фото — пример задачи на стеклянном фасаде.', price: 'По смете', x: 36.2, y: 22.2, w: 3.4, h: 8.6, left: true },
+          { id: 'ac', slug: 'air-conditioners', image: 'images/city/conditioners.webp', title: 'Установка кондиционеров', text: 'Монтаж наружных блоков кондиционеров на фасадах с промышленным альпинизмом, без привлечения подъёмной техники.', price: 'По смете', x: 20.8, y: 40.4, w: 4.6, h: 10.4, left: false },
+          { id: 'pipe', slug: 'pipes', image: 'images/city/pipes.webp', title: 'Монтаж труб и водостоков', text: 'Установка и замена водосточных труб, креплений и фасадных коммуникаций на высоте.', price: 'По смете', x: 72.5, y: 45.0, w: 3.0, h: 8.4, left: false },
+          { id: 'plaster', slug: 'plastering', image: 'images/city/plaster.webp', title: 'Штукатурка фасадов', text: 'Восстановление штукатурного слоя и локальный ремонт фасада. На фото показан пример ремонта фасада.', price: 'от 350 ₽/м²', x: 56.7, y: 42.2, w: 3.4, h: 8.6, left: false },
+          { id: 'paint', slug: 'painting', image: 'images/city/painting.webp', title: 'Покраска фасадов', text: 'Окраска и обновление фасадов на высоте. На фото — пример покраски фасада.', price: 'от 350 ₽/м²', x: 87.5, y: 50.3, w: 3.4, h: 8.8, left: false },
+          { id: 'seams', slug: 'sealing', image: 'images/city/winter-seams.webp', title: 'Межпанельные швы', text: 'Герметизация и ремонт стыков панельных домов, утепление швов. Гарантия до 36 месяцев.', price: 'от 450 ₽/пог.м', x: 44.8, y: 25.0, w: 3.4, h: 8.6, left: false },
+          { id: 'banners', slug: 'banners', image: 'images/city/banners.webp', title: 'Баннеры и наружная реклама', text: 'Монтаж и демонтаж баннеров, вывесок и наружной рекламы на фасадах. Крепим на надёжные узлы, работаем без лесов.', price: 'По смете', x: 64.3, y: 39.4, w: 3.6, h: 8.8, left: false },
+          { id: 'lifting', slug: 'lifting', image: 'images/city/lifting.webp', title: 'Подъём грузов', text: 'Поднимаем строительные материалы, мебель и оборудование на этаж через окно или балкон. Такелаж на верёвках, без подъёмника.', price: 'По смете', x: 25.8, y: 67.4, w: 4.2, h: 8.2, left: false }
         ]
       },
       special: {
@@ -119,11 +119,11 @@
         alt: 'Праздничный зимний Петербург в миниатюре: альпинисты на верёвках поднимают цветы к окну, Дед Мороз и Снегурочка спускаются к окну с подарками, курьер передаёт подарок, мастер чинит окно, спасатель помогает человеку у окна.',
         initial: 'flowers',
         items: [
-          { id: 'flowers', slug: 'flowers-to-window', image: 'images/city/special-flowers.webp', title: 'Доставка цветов в окно', text: 'Поднимаем букет на верёвках к окну любого этажа: романтический сюрприз, день рождения или просто «без повода». Курьер остаётся на земле, букет — у вашего окна.', price: 'от 2 500 ₽', x: 22, y: 40, left: true },
-          { id: 'dedmoroz', slug: 'ded-moroz', image: 'images/city/special-dedmoroz.webp', title: 'Дед Мороз и Снегурочка в окно', text: 'Поздравление с Новым годом прямо к окну: Дед Мороз и Снегурочка спускаются на верёвках, вручают подарок и стихотворение. Детям и взрослым — одинаково волшебно.', price: 'от 4 000 ₽', x: 44, y: 28, left: false },
-          { id: 'gift', slug: 'gift-to-window', image: 'images/city/special-gift.webp', title: 'Подарок в окно', text: 'Передаём подарок или сюрприз к окну квартиры: коробка, корзина или авторская упаковка. Подъём в верёвочной системе — без лифта и лестниц.', price: 'от 1 500 ₽', x: 62, y: 42, left: false },
-          { id: 'handyman', slug: 'handyman', image: 'images/city/special-handyman.webp', title: 'Муж на час в окно', text: 'Мелкий ремонт окон, ручек, жалюзи, кондиционеров и креплений, когда в квартиру не попасть или этаж высокий. Мастер работает снаружи на верёвках.', price: 'от 1 200 ₽', x: 76, y: 30, left: true },
-          { id: 'rescue', slug: 'rescue', image: 'images/city/special-rescue.webp', title: 'Спасение / ЧС', text: 'Аварийная помощь: запертые окна, помощь человеку на высоте, упавшие предметы, доступ в квартиру при ЧС. Выезд в течение часа, круглосуточно.', price: 'от 3 000 ₽', x: 88, y: 54, left: true }
+          { id: 'flowers', slug: 'flowers-to-window', image: 'images/city/special-flowers.webp', title: 'Доставка цветов в окно', text: 'Поднимаем букет на верёвках к окну любого этажа: романтический сюрприз, день рождения или просто «без повода». Курьер остаётся на земле, букет — у вашего окна.', price: 'от 2 500 ₽', x: 59.6, y: 40.2, w: 4.0, h: 8.4, left: true },
+          { id: 'dedmoroz', slug: 'ded-moroz', image: 'images/city/special-dedmoroz.webp', title: 'Дед Мороз и Снегурочка в окно', text: 'Поздравление с Новым годом прямо к окну: Дед Мороз и Снегурочка спускаются на верёвках, вручают подарок и стихотворение. Детям и взрослым — одинаково волшебно.', price: 'от 4 000 ₽', x: 75.8, y: 46.1, w: 4.6, h: 8.6, left: false },
+          { id: 'gift', slug: 'gift-to-window', image: 'images/city/special-gift.webp', title: 'Подарок в окно', text: 'Передаём подарок или сюрприз к окну квартиры: коробка, корзина или авторская упаковка. Подъём в верёвочной системе — без лифта и лестниц.', price: 'от 1 500 ₽', x: 18.9, y: 44.5, w: 3.6, h: 9.0, left: false },
+          { id: 'handyman', slug: 'handyman', image: 'images/city/special-handyman.webp', title: 'Муж на час в окно', text: 'Мелкий ремонт окон, ручек, жалюзи, кондиционеров и креплений, когда в квартиру не попасть или этаж высокий. Мастер работает снаружи на верёвках.', price: 'от 1 200 ₽', x: 40.2, y: 21.5, w: 3.2, h: 8.2, left: true },
+          { id: 'rescue', slug: 'rescue', image: 'images/city/special-rescue.webp', title: 'Спасение / ЧС', text: 'Аварийная помощь: запертые окна, помощь человеку на высоте, упавшие предметы, доступ в квартиру при ЧС. Выезд в течение часа, круглосуточно.', price: 'от 3 000 ₽', x: 93.5, y: 44.8, w: 4.0, h: 8.6, left: true }
         ]
       }
     };
@@ -143,8 +143,8 @@
         </button></li>`).join('');
 
       const hotspots = current.items.map((item, index) => `
-        <button class="hot" type="button" data-part="${item.id}" style="--x:${item.x}%;--y:${item.y}%" aria-label="${item.title}" aria-pressed="${item.id === activeId}">
-          <span class="hot-num">${index + 1}</span>
+        <button class="hot" type="button" data-part="${item.id}" style="--x:${item.x}%;--y:${item.y}%;--w:${item.w || 4}%;--h:${item.h || 9}%" aria-label="${index + 1}. ${item.title}" aria-pressed="${item.id === activeId}">
+          <span class="hot-num" aria-hidden="true">${index + 1}</span>
         </button>`).join('');
       city.querySelector('.city-hotspots').innerHTML = hotspots;
 

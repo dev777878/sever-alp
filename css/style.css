@@ -673,24 +673,24 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .city-img, .city:hover .city-img { transform: none; }
   .hero-media { transform: none !important; }
 }
-.city[data-season="winter"][data-active="roof"]    { --spot-x: 20%;   --spot-y: 30.5%; }
-.city[data-season="winter"][data-active="garland"] { --spot-x: 35%;   --spot-y: 49%; }
-.city[data-season="winter"][data-active="facade"] { --spot-x: 64.5%; --spot-y: 41.5%; }
-.city[data-season="winter"][data-active="mount"]  { --spot-x: 85%;   --spot-y: 13%; }
-.city[data-season="winter"][data-active="nets"]   { --spot-x: 77.5%; --spot-y: 52%; }
-.city[data-season="summer"][data-active="glass"]   { --spot-x: 84.5%; --spot-y: 21%; }
-.city[data-season="summer"][data-active="ac"]      { --spot-x: 19.5%; --spot-y: 29%; }
-.city[data-season="summer"][data-active="pipe"]    { --spot-x: 84%;   --spot-y: 52%; }
-.city[data-season="summer"][data-active="plaster"] { --spot-x: 40.5%; --spot-y: 45%; }
-.city[data-season="summer"][data-active="paint"]   { --spot-x: 64%;   --spot-y: 46%; }
-.city[data-season="summer"][data-active="seams"]   { --spot-x: 34%;   --spot-y: 32%; }
-.city[data-season="summer"][data-active="banners"] { --spot-x: 52%;   --spot-y: 37%; }
-.city[data-season="summer"][data-active="lifting"] { --spot-x: 25%;   --spot-y: 41%; }
-.city[data-season="special"][data-active="flowers"]   { --spot-x: 22%; --spot-y: 40%; }
-.city[data-season="special"][data-active="dedmoroz"]  { --spot-x: 44%; --spot-y: 28%; }
-.city[data-season="special"][data-active="gift"]      { --spot-x: 62%; --spot-y: 42%; }
-.city[data-season="special"][data-active="handyman"]  { --spot-x: 76%; --spot-y: 30%; }
-.city[data-season="special"][data-active="rescue"]    { --spot-x: 88%; --spot-y: 54%; }
+.city[data-season="winter"][data-active="roof"] { --spot-x: 14.0%; --spot-y: 35.2%; }
+.city[data-season="winter"][data-active="garland"] { --spot-x: 40.3%; --spot-y: 51.3%; }
+.city[data-season="winter"][data-active="facade"] { --spot-x: 10.2%; --spot-y: 44.3%; }
+.city[data-season="winter"][data-active="mount"] { --spot-x: 42.8%; --spot-y: 23.8%; }
+.city[data-season="winter"][data-active="nets"] { --spot-x: 86.7%; --spot-y: 45.2%; }
+.city[data-season="summer"][data-active="glass"] { --spot-x: 36.2%; --spot-y: 22.2%; }
+.city[data-season="summer"][data-active="ac"] { --spot-x: 17.7%; --spot-y: 43.1%; }
+.city[data-season="summer"][data-active="pipe"] { --spot-x: 72.5%; --spot-y: 45.0%; }
+.city[data-season="summer"][data-active="plaster"] { --spot-x: 56.9%; --spot-y: 41.5%; }
+.city[data-season="summer"][data-active="paint"] { --spot-x: 87.5%; --spot-y: 50.3%; }
+.city[data-season="summer"][data-active="seams"] { --spot-x: 44.8%; --spot-y: 25.0%; }
+.city[data-season="summer"][data-active="banners"] { --spot-x: 64.6%; --spot-y: 38.5%; }
+.city[data-season="summer"][data-active="lifting"] { --spot-x: 30.2%; --spot-y: 65.0%; }
+.city[data-season="special"][data-active="flowers"] { --spot-x: 59.6%; --spot-y: 40.2%; }
+.city[data-season="special"][data-active="dedmoroz"] { --spot-x: 75.8%; --spot-y: 46.1%; }
+.city[data-season="special"][data-active="gift"] { --spot-x: 18.9%; --spot-y: 44.5%; }
+.city[data-season="special"][data-active="handyman"] { --spot-x: 40.2%; --spot-y: 21.5%; }
+.city[data-season="special"][data-active="rescue"] { --spot-x: 93.5%; --spot-y: 44.8%; }
 
 .city-hotspots { position: absolute; inset: 0; }
 
@@ -698,42 +698,57 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: absolute;
   left: var(--x);
   top: var(--y);
+  width: var(--w, 4%);
+  height: var(--h, 9%);
   transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  gap: 0;
   padding: 0;
   border: 0;
+  border-radius: 50%;
   background: none;
   cursor: pointer;
   color: #fff;
   z-index: 2;
+  -webkit-tap-highlight-color: transparent;
 }
+
+/* Номер под альпинистом: не перекрывает саму работу */
 .hot-num {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 3px);
+  transform: translateX(-50%);
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 10px;
   background: rgba(11, 31, 47, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  font-size: 11.5px;
-  font-weight: 500;
-  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
-.hot-num::after {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px solid var(--flare-bright);
-  opacity: 0;
-  transform: scale(0.8);
-  transition: opacity .2s ease, transform .2s ease;
-}
+
 .hot:hover .hot-num,
-.hot:focus-visible .hot-num { border-color: var(--flare-bright); transform: scale(1.06); }
+.hot:focus-visible .hot-num {
+  background: var(--flare);
+  border-color: #fff;
+}
+
+.hot[aria-pressed="true"] .hot-num {
+  background: var(--flare);
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35), 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hot-num { transition: none; }
+}
 
 .city-caption {
   display: flex;
@@ -761,21 +776,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: 11px;
   font-weight: 700;
 }
-.hot[aria-pressed="true"] .hot-num {
-  background: var(--flare);
-  border-color: var(--flare);
-}
-.hot[aria-pressed="true"] .hot-num::after {
-  opacity: 1;
-  transform: scale(1);
-  animation: hot-ring 2.4s ease-out infinite;
-}
-@keyframes hot-ring {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  70% { transform: scale(1.35); opacity: 0; }
-  100% { transform: scale(1.35); opacity: 0; }
-}
-
 .city-detail {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr) auto;
@@ -833,7 +833,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .city-list { margin-bottom: 8px; }
   .city-item { padding: 12px 0; font-size: 15.5px; }
   .ci-arrow { opacity: 1; transform: none; }
-  .hot-num { width: 26px; height: 26px; font-size: 11px; }
+  .hot-num { min-width: 20px; height: 20px; font-size: 11.5px; }
   .city-detail { grid-template-columns: 96px minmax(0, 1fr); gap: 13px; align-items: start; }
   .city-detail-image { width: 96px; height: 138px; }
   .city-detail h3 { font-size: 19px; }
