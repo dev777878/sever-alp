@@ -730,14 +730,27 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  pointer-events: none;
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+}
+
+/* Увеличиваем зону нажатия вокруг цифры, не меняя её размер */
+.hot-num::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
 }
 
 .hot:hover .hot-num,
 .hot:focus-visible .hot-num {
   background: var(--flare);
   border-color: #fff;
+}
+
+.hot:active .hot-num {
+  transform: translateX(-50%) scale(0.88);
 }
 
 .hot[aria-pressed="true"] .hot-num {
@@ -748,6 +761,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .hot-num { transition: none; }
+  .hot:active .hot-num { transform: translateX(-50%); }
 }
 
 .city-caption {
