@@ -803,7 +803,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 180px;
   height: 190px;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center var(--focus, 35%);
   background: var(--paper-2);
   border: 1px solid var(--line);
   transition: opacity .2s ease;

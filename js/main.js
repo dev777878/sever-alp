@@ -89,7 +89,7 @@
         initial: 'roof',
         items: [
           { id: 'roof', slug: 'roof-cleaning', image: 'images/city/winter-roof.webp', title: 'Кровли и наледь', text: 'Очистка кровель от снега и наледи, удаление сосулек, аварийное вскрытие. Выезд в день обращения.', price: 'от 150 ₽/м²', x: 14.5, y: 35.3, w: 4.6, h: 10.0 },
-          { id: 'garland', slug: 'garlands', image: 'images/city/winter-garland.webp', title: 'Монтаж гирлянд и украшений', text: 'Новогодняя гирлянда на карнизе, балконах и фасаде: монтаж перед праздниками и демонтаж после. Работаем на верёвках, без лесов и автовышки.', price: 'По смете', x: 39.7, y: 51.3, w: 3.6, h: 9.6, left: false },
+          { id: 'garland', slug: 'garlands', image: 'images/city/winter-garland.webp', title: 'Монтаж гирлянд и украшений', text: 'Новогодняя гирлянда на карнизе, балконах и фасаде: монтаж перед праздниками и демонтаж после. Работаем на верёвках, без лесов и автовышки.', price: 'По смете', x: 39.7, y: 51.3, w: 3.6, h: 9.6, focus: 62, left: false },
           { id: 'facade', slug: 'facade-repair', image: 'images/city/winter-facade.webp', title: 'Фасады и ремонт', text: 'Покраска фасадов, антикоррозийная обработка, ремонт штукатурки и мягкой кровли.', price: 'от 350 ₽/м²', x: 10.7, y: 44.2, w: 3.2, h: 8.4 },
           { id: 'mount', slug: 'high-mounting', image: 'images/city/winter-mount.webp', title: 'Монтаж и такелаж', text: 'Монтаж вывесок, антенн и грозозащиты на любой высоте — от карниза до шпиля.', price: 'от 3 000 ₽/шт', x: 42.9, y: 23.7, w: 3.2, h: 8.2, left: true },
           { id: 'nets', slug: 'bird-nets', image: 'images/city/winter-nets.webp', title: 'Сетки от птиц', text: 'Защитные сетки на балконах, чердаках и карнизах. Монтаж без лесов и техники.', price: 'от 400 ₽/пог.м', x: 86.7, y: 45.2, w: 3.2, h: 8.2, left: true }
@@ -108,8 +108,8 @@
           { id: 'plaster', slug: 'plastering', image: 'images/city/plaster.webp', title: 'Штукатурка фасадов', text: 'Восстановление штукатурного слоя и локальный ремонт фасада. На фото показан пример ремонта фасада.', price: 'от 350 ₽/м²', x: 56.7, y: 42.2, w: 3.4, h: 8.6, left: false },
           { id: 'paint', slug: 'painting', image: 'images/city/painting.webp', title: 'Покраска фасадов', text: 'Окраска и обновление фасадов на высоте. На фото — пример покраски фасада.', price: 'от 350 ₽/м²', x: 87.5, y: 50.3, w: 3.4, h: 8.8, left: false },
           { id: 'seams', slug: 'sealing', image: 'images/city/winter-seams.webp', title: 'Межпанельные швы', text: 'Герметизация и ремонт стыков панельных домов, утепление швов. Гарантия до 36 месяцев.', price: 'от 450 ₽/пог.м', x: 44.8, y: 25.0, w: 3.4, h: 8.6, left: false },
-          { id: 'banners', slug: 'banners', image: 'images/city/banners.webp', title: 'Баннеры и наружная реклама', text: 'Монтаж и демонтаж баннеров, вывесок и наружной рекламы на фасадах. Крепим на надёжные узлы, работаем без лесов.', price: 'По смете', x: 64.3, y: 39.4, w: 3.6, h: 8.8, left: false },
-          { id: 'lifting', slug: 'lifting', image: 'images/city/lifting.webp', title: 'Подъём грузов', text: 'Поднимаем строительные материалы, мебель и оборудование на этаж через окно или балкон. Такелаж на верёвках, без подъёмника.', price: 'По смете', x: 25.8, y: 67.4, w: 4.2, h: 8.2, left: false }
+          { id: 'banners', slug: 'banners', image: 'images/city/banners.webp', title: 'Баннеры и наружная реклама', text: 'Монтаж и демонтаж баннеров, вывесок и наружной рекламы на фасадах. Крепим на надёжные узлы, работаем без лесов.', price: 'По смете', x: 64.3, y: 39.4, w: 3.6, h: 8.8, focus: 50, left: false },
+          { id: 'lifting', slug: 'lifting', image: 'images/city/lifting.webp', title: 'Подъём грузов', text: 'Поднимаем строительные материалы, мебель и оборудование на этаж через окно или балкон. Такелаж на верёвках, без подъёмника.', price: 'По смете', x: 25.8, y: 67.4, w: 4.2, h: 8.2, focus: 62, left: false }
         ]
       },
       special: {
@@ -119,11 +119,11 @@
         alt: 'Праздничный зимний Петербург в миниатюре: альпинисты на верёвках поднимают цветы к окну, Дед Мороз и Снегурочка спускаются к окну с подарками, курьер передаёт подарок, мастер чинит окно, спасатель помогает человеку у окна.',
         initial: 'flowers',
         items: [
-          { id: 'flowers', slug: 'flowers-to-window', image: 'images/city/special-flowers.webp', title: 'Доставка цветов в окно', text: 'Поднимаем букет на верёвках к окну любого этажа: романтический сюрприз, день рождения или просто «без повода». Курьер остаётся на земле, букет — у вашего окна.', price: 'от 2 500 ₽', x: 59.6, y: 40.2, w: 4.0, h: 8.4, left: true },
-          { id: 'dedmoroz', slug: 'ded-moroz', image: 'images/city/special-dedmoroz.webp', title: 'Дед Мороз и Снегурочка в окно', text: 'Поздравление с Новым годом прямо к окну: Дед Мороз и Снегурочка спускаются на верёвках, вручают подарок и стихотворение. Детям и взрослым — одинаково волшебно.', price: 'от 4 000 ₽', x: 75.8, y: 46.1, w: 4.6, h: 8.6, left: false },
-          { id: 'gift', slug: 'gift-to-window', image: 'images/city/special-gift.webp', title: 'Подарок в окно', text: 'Передаём подарок или сюрприз к окну квартиры: коробка, корзина или авторская упаковка. Подъём в верёвочной системе — без лифта и лестниц.', price: 'от 1 500 ₽', x: 18.9, y: 44.5, w: 3.6, h: 9.0, left: false },
-          { id: 'handyman', slug: 'handyman', image: 'images/city/special-handyman.webp', title: 'Муж на час в окно', text: 'Мелкий ремонт окон, ручек, жалюзи, кондиционеров и креплений, когда в квартиру не попасть или этаж высокий. Мастер работает снаружи на верёвках.', price: 'от 1 200 ₽', x: 40.2, y: 21.5, w: 3.2, h: 8.2, left: true },
-          { id: 'rescue', slug: 'rescue', image: 'images/city/special-rescue.webp', title: 'Спасение / ЧС', text: 'Аварийная помощь: запертые окна, помощь человеку на высоте, упавшие предметы, доступ в квартиру при ЧС. Выезд в течение часа, круглосуточно.', price: 'от 3 000 ₽', x: 93.5, y: 44.8, w: 4.0, h: 8.6, left: true }
+          { id: 'flowers', slug: 'flowers-to-window', image: 'images/city/special-flowers.webp', title: 'Доставка цветов в окно', text: 'Поднимаем букет на верёвках к окну любого этажа: романтический сюрприз, день рождения или просто «без повода». Курьер остаётся на земле, букет — у вашего окна.', price: 'от 2 500 ₽', x: 59.6, y: 40.2, w: 4.0, h: 8.4, focus: 48, left: true },
+          { id: 'dedmoroz', slug: 'ded-moroz', image: 'images/city/special-dedmoroz.webp', title: 'Дед Мороз и Снегурочка в окно', text: 'Поздравление с Новым годом прямо к окну: Дед Мороз и Снегурочка спускаются на верёвках, вручают подарок и стихотворение. Детям и взрослым — одинаково волшебно.', price: 'от 4 000 ₽', x: 75.8, y: 46.1, w: 4.6, h: 8.6, focus: 58, left: false },
+          { id: 'gift', slug: 'gift-to-window', image: 'images/city/special-gift.webp', title: 'Подарок в окно', text: 'Передаём подарок или сюрприз к окну квартиры: коробка, корзина или авторская упаковка. Подъём в верёвочной системе — без лифта и лестниц.', price: 'от 1 500 ₽', x: 18.9, y: 44.5, w: 3.6, h: 9.0, focus: 52, left: false },
+          { id: 'handyman', slug: 'handyman', image: 'images/city/special-handyman.webp', title: 'Муж на час в окно', text: 'Мелкий ремонт окон, ручек, жалюзи, кондиционеров и креплений, когда в квартиру не попасть или этаж высокий. Мастер работает снаружи на верёвках.', price: 'от 1 200 ₽', x: 40.2, y: 21.5, w: 3.2, h: 8.2, focus: 55, left: true },
+          { id: 'rescue', slug: 'rescue', image: 'images/city/special-rescue.webp', title: 'Спасение / ЧС', text: 'Аварийная помощь: запертые окна, помощь человеку на высоте, упавшие предметы, доступ в квартиру при ЧС. Выезд в течение часа, круглосуточно.', price: 'от 3 000 ₽', x: 93.5, y: 44.8, w: 4.0, h: 8.6, focus: 58, left: true }
         ]
       }
     };
@@ -209,12 +209,14 @@
       }
       if (detailImage && item.image) {
         const request = ++detailImageRequest;
+        detailImage.style.setProperty('--focus', `${item.focus || 35}%`);
         detailImage.classList.add('is-changing');
         const nextImage = new Image();
         nextImage.onload = () => {
           if (request !== detailImageRequest) return;
           detailImage.src = item.image;
           detailImage.alt = `${item.title}: альпинист в защитной экипировке выполняет высотные работы`;
+          detailImage.style.setProperty('--focus', `${item.focus || 35}%`);
           detailImage.classList.remove('is-changing');
         };
         nextImage.onerror = () => {
